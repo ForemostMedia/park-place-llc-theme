@@ -1,0 +1,46 @@
+﻿@model IList<CategoryModel>
+
+@using Nop.Web.Models.Catalog;
+@if (Model.Count > 0)
+{
+    <!-- Featured Slider -->
+    <section class="featured-pro wow bounceInUp animated">
+        <div class="slider-items-categories slider-items-products">
+            <div class="new_title center">
+                <h2>Featured Categories</h2>
+            </div>
+            <div id="featured-category-slider" class="product-flexslider hidden-buttons">
+                <div class="slider-items slider-width-col4 products-grid">
+                    @foreach (var item in Model)
+                    {
+                        <div class="item">
+                            <div class="product-image-wrapper">
+                                <div class="single-products">
+                                    <div class="productinfo text-center">
+                                        <img alt="@item.PictureModel.AlternateText" src="@item.PictureModel.ImageUrl"
+                                             title="@item.PictureModel.Title" style="max-width:100%;" />
+
+                                        <p>
+                                            <a href="@Url.RouteUrl("Category", new { SeName = item.SeName })" title="@item.PictureModel.Title">
+                                                @item.Name
+                                            </a>
+                                        </p>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+}
+
+
+
+
+
+

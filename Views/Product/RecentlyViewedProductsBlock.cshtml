@@ -1,0 +1,40 @@
+﻿@model IList<ProductOverviewModel>
+@using Nop.Web.Models.Catalog;
+@helper Text_Truncate(string input, int length)
+{
+    if (input.Length <= length)
+    {
+        @Html.Raw(@input)
+    }
+    else
+    {
+        @Html.Raw(@input.Substring(0, length))<text>...</text>
+    } 
+}
+@if (Model.Count > 0)
+{ 
+    <div class="block block-layered-nav">
+        <div class="block-title">@T("Products.RecentlyViewedProducts")</div>
+        <div class="block-content">
+            <dl id="narrow-by-list2">
+                <dd class="last odd">
+                    <ul>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var product = Model[i]; 
+                            <li>
+                                <a href="@Url.RouteUrl("Product", new { SeName = product.SeName })" title="@product.DefaultPictureModel.Title">
+                                    @if (!String.IsNullOrEmpty(product.DefaultPictureModel.ImageUrl))
+                                    {
+                                        <img class="img-thumbnail" alt="@product.DefaultPictureModel.AlternateText" src="@product.DefaultPictureModel.ImageUrl" title="@product.DefaultPictureModel.Title" />
+                                    }
+                                    &nbsp;@Text_Truncate(product.Name, 20)
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </dd>
+            </dl>
+        </div>
+    </div>
+}

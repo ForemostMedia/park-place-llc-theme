@@ -1,0 +1,32 @@
+﻿@model HomePageNewsItemsModel
+@using Nop.Web.Models.News;
+@if (Model.NewsItems.Count > 0)
+{
+      <!-- Latest News -->
+    <section class="latest-blog wow bounceInUp animated">
+        <div class="container">
+            <div class="row">
+                <div class="new_title center">
+                    <h2>@T("News")</h2>
+                </div>
+                @foreach (var item in Model.NewsItems)
+                {
+                    <div class="col-xs-12 col-sm-6 col-lg-4">
+                        <div class="blog_inner">
+                            <h3><a href="@Url.RouteUrl("NewsItem", new { SeName = item.SeName })">@item.Title</a> </h3>
+                            <div class="post-date"><i class="icon-calendar"></i> @item.CreatedOn.ToString("D") @item.CreatedOn.ToString("T")</div>
+                            <p>@Html.Raw(item.Short)</p>
+                        </div>
+                    </div>
+                }
+
+            </div>
+            <div class="row">
+                <a href="@Url.RouteUrl("NewsArchive")" class="btn btn-primary">
+                    @T("News.ViewAll")
+                </a>
+            </div>
+        </div>
+    </section>
+        <!-- End Latest Blog -->
+}

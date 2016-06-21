@@ -1,0 +1,31 @@
+﻿@model ProductDetailsModel.ProductBreadcrumbModel
+@using Nop.Core.Domain.Common;
+@using Nop.Core.Infrastructure;
+@using Nop.Web.Models.Catalog;
+@{
+    var breadcrumbDelimiter = EngineContext.Current.Resolve<CommonSettings>().BreadcrumbDelimiter;
+}
+<!-- Breadcrumbs -->
+<div class="breadcrumbs bounceInUp animated">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"> <a href="@Url.RouteUrl("HomePage")">@T("Products.Breadcrumb.Top")</a><span>» </span></li>
+                    @foreach (var category in Model.CategoryBreadcrumb)
+                    {
+                        <li class="">
+                            <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">@category.Name</a><span>» </span>
+                        </li> 
+                    } 
+                    <li><strong>@Model.ProductName</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumbs End --> 
+
+
+
+

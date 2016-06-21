@@ -1,0 +1,16 @@
+﻿@model AdminHeaderLinksModel
+@using Nop.Web.Models.Common;
+@if (Model.IsCustomerImpersonated || Model.DisplayAdminLink)
+{
+    if (Model.IsCustomerImpersonated)
+    {
+        <span class="impersonate">
+            @string.Format(T("Account.ImpersonatedAs").Text, Model.ImpersonatedCustomerEmailUsername)
+            - <div><a title="@T("Account.ImpersonatedAs.Finish.Hint")" href="@Url.RouteUrl("Logout")"><i class="icon-gear"></i><span class="hidden-xs">&nbsp;@T("Account.ImpersonatedAs.Finish")</span></a></div>
+        </span>
+    }
+    if (Model.DisplayAdminLink)
+    {
+        <div><a title="@T("Account.Administration")" href="@Url.Content("~/admin")"><i class="icon-gear"></i><span class="hidden-xs">&nbsp;@T("Account.Administration")</span></a></div>
+    }
+}

@@ -1,0 +1,71 @@
+﻿@model NewsItemListModel
+@using Nop.Web.Extensions;
+@using Nop.Web.Models.News;
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.NewsArchive").Text);
+}
+<div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display:none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                    <li><strong>@T("News")<a href="@Url.RouteUrl("NewsRSS", new { languageId = Model.WorkingLanguageId })" class="margin-orange header-rss" title="@T("News.RSS.Hint")">&nbsp;<i class="icon-rss header-rss-icon"></i></a></strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#lblPageTitle").html('@T("News")&nbsp;<a href="@Url.RouteUrl("NewsRSS", new { languageId = Model.WorkingLanguageId })" class="margin-orange header-rss" title="@T("News.RSS.Hint")"><i class="icon-rss header-rss-icon"></i></a>');
+        $("#dvBreadcrumbsDestination").html($("#dvBreadcrumbsSource").html());
+    });
+</script>
+<div class="blog-post-area"> 
+    <div class="custom-page-box-div">
+        @{
+            var last = 0;
+        }
+        @foreach (var item in Model.NewsItems)
+        {
+            last++;
+            <div class="single-blog-post">
+                <h3><a class="news-title" href="@Url.RouteUrl("NewsItem", new { SeName = item.SeName })">
+                        @item.Title</a></h3>
+                <div class="post-meta">
+                    <ul>
+                            
+                        <li><i class="fa fa-clock-o"></i> @item.CreatedOn.ToString("T")</li>
+                        <li><i class="fa fa-calendar"></i> @item.CreatedOn.ToString("D")</li>
+                    </ul>
+                        
+                </div>
+                    
+                <p>@Html.Raw(item.Short)</p>
+                <a  class="btn btn-primary" href="@Url.RouteUrl("NewsItem", new { SeName = item.SeName })">@T("News.MoreInfo")</a>
+            </div>
+
+
+                
+            <br/>
+            if(last!=Model.NewsItems.Count)
+            {
+                <legend></legend>
+            }
+            
+
+        }
+        
+        <div class="pagination-area">
+                <div class="pagination">
+            @Html.Pager(Model.PagingFilteringContext).QueryParam("pagenumber")
+        </div></div>
+
+    </div>
+</div>
+

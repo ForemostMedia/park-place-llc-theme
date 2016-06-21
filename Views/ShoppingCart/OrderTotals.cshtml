@@ -1,0 +1,132 @@
+﻿@model OrderTotalsModel
+@using Nop.Web.Models.ShoppingCart;
+
+
+
+<table class="table shopping-cart-table-total" id="shopping-cart-totals-table">
+    <tfoot>
+        <tr>
+            <td colspan="1" class="a-left"><strong>@T("ShoppingCart.Totals.OrderTotal")</strong></td>
+            <td class="a-right"><strong><span class="price">
+                @if (!String.IsNullOrEmpty(Model.OrderTotal))
+                {
+                    @Model.OrderTotal
+                }
+                else
+                {
+                    @T("ShoppingCart.Totals.CalculatedDuringCheckout")
+                }</span></strong></td>
+        </tr>
+    </tfoot>
+    <tbody>
+        <tr>
+            <td colspan="1" class="a-left">@T("ShoppingCart.Totals.SubTotal")</td>
+            <td class="a-right"><span class="price">@Model.SubTotal</span></td>
+        </tr>
+        @if (!String.IsNullOrEmpty(Model.SubTotalDiscount))
+        {
+            <tr>
+                <td colspan="1" class="a-left">@T("ShoppingCart.Totals.SubTotalDiscount")
+                    @if (Model.AllowRemovingSubTotalDiscount)
+                    {
+                        /*empty value (little hack for FormValueExistsAttribute)*/
+                        <input type="submit" name="removesubtotaldiscount" value=" " title="@T("Common.Remove")" class="remove-discount-button" />
+                    }
+                </td>
+                <td class="a-right"><span class="price">@Model.SubTotalDiscount</span></td>
+            </tr>
+        }
+        <tr>
+            <td colspan="1" class="a-left">@T("ShoppingCart.Totals.Shipping")
+                @if (Model.RequiresShipping && !String.IsNullOrEmpty(Model.SelectedShippingMethod))
+                {
+                    <br />      
+                    @T("ShoppingCart.Totals.Shipping.Method", Model.SelectedShippingMethod)
+                       
+                }
+            </td>
+            <td class="a-right">
+                <span class="price">
+                    @if (Model.RequiresShipping)
+                    {
+                        if (!String.IsNullOrEmpty(Model.Shipping))
+                        {
+                        @Model.Shipping
+                            
+                        }
+                        else
+                        {
+                        @T("ShoppingCart.Totals.CalculatedDuringCheckout")
+                        }
+                    }
+                    else
+                    {
+                        @T("ShoppingCart.Totals.Shipping.NotRequired")
+                    }
+                </span>
+            </td>
+        </tr>
+        @if (!String.IsNullOrEmpty(Model.PaymentMethodAdditionalFee))
+        {
+            <tr>
+                <td colspan="1" class="a-left">@T("ShoppingCart.Totals.PaymentMethodAdditionalFee")</td>
+                <td class="a-right"><span class="price">@Model.PaymentMethodAdditionalFee</span></td>
+            </tr> 
+        }
+        @if (Model.DisplayTaxRates && Model.TaxRates.Count > 0)
+        {
+            foreach (var taxRate in Model.TaxRates)
+            {
+            <tr>
+                <td colspan="1" class="a-left">@string.Format(T("ShoppingCart.Totals.TaxRateLine").Text, taxRate.Rate)</td>
+                <td class="a-right"><span class="price">@taxRate.Value</span></td>
+            </tr>  
+            }
+        }
+        @if (Model.DisplayTax)
+        {
+            <tr>
+                <td colspan="1" class="a-left">@T("ShoppingCart.Totals.Tax")</td>
+                <td class="a-right"><span class="price">@Model.Tax</span></td>
+            </tr> 
+        }
+        @if (!String.IsNullOrEmpty(Model.OrderTotalDiscount))
+        {
+            <tr>
+                <td colspan="1" class="a-left">@T("ShoppingCart.Totals.OrderTotalDiscount")
+                    @if (Model.AllowRemovingOrderTotalDiscount)
+                    {
+                        /*empty value (little hack for FormValueExistsAttribute)*/
+                        <input type="submit" name="removeordertotaldiscount" value=" " title="@T("Common.Remove")" class="remove-discount-button" />
+                    }
+                </td>
+                <td class="a-right"><span class="price">@Model.OrderTotalDiscount</span></td>
+            </tr>  
+        }
+        @if (Model.GiftCards.Count > 0)
+        {
+            foreach (var gc in Model.GiftCards)
+            {
+            <tr>
+                <td colspan="1" class="a-left">@T("ShoppingCart.Totals.GiftCardInfo", gc.CouponCode)
+                    @if (Model.IsEditable)
+                    {
+                        //little hack here with empty "value" element
+                        <input type="submit" name="removegiftcard-@gc.Id" value=" " title="@T("Common.Remove")" class="remove-gift-card-button" />
+                    }
+                    <br />
+                    @string.Format(T("ShoppingCart.Totals.GiftCardInfo.Remaining").Text, gc.Remaining)
+                </td>
+                <td class="a-right"><span class="price">@gc.Amount</span></td>
+            </tr>  
+            }
+        }
+        @if (Model.RedeemedRewardPoints > 0)
+        {
+            <tr>
+                <td colspan="1" class="a-left">@string.Format(T("ShoppingCart.Totals.RewardPoints").Text, Model.RedeemedRewardPoints)</td>
+                <td class="a-right"><span class="price">@Model.RedeemedRewardPointsAmount</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

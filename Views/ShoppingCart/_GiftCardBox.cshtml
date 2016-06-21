@@ -1,0 +1,15 @@
+﻿@model ShoppingCartModel.GiftCardBoxModel
+@using Nop.Web.Models.ShoppingCart;
+@if (Model.Display)
+{
+    <h3>@T("ShoppingCart.GiftCardCouponCode")</h3> 
+    <label for="coupon_code">@T("ShoppingCart.GiftCardCouponCode.Tooltip")</label> 
+    <input type="text" name="giftcardcouponcode" class="giftcardcouponcode input-text fullwidth">
+    <button name="applygiftcardcouponcode" value="@T("ShoppingCart.GiftCardCouponCode.Button")" class="button coupon " title="@T("ShoppingCart.GiftCardCouponCode.Button")" type="submit"><span>@T("ShoppingCart.GiftCardCouponCode.Button")</span></button> 
+    if (!String.IsNullOrEmpty(Model.Message))
+    {
+    <div class="alert alert-danger square-box">
+        @Model.Message
+    </div>
+    }
+}

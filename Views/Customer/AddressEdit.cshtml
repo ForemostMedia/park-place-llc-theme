@@ -1,0 +1,59 @@
+﻿@model CustomerAddressEditModel
+@using Nop.Web.Models.Customer;
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.Account").Text);
+}
+@section left
+{
+    @Html.Action("CustomerNavigation", "Customer", new { selectedTabId = CustomerNavigationEnum.Addresses })
+}
+
+<div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"><a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                    <li>@T("Account.MyAccount")<span>» </span></li>
+                    <li><strong>@T("Account.CustomerAddresses.Edit")</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#lblPageTitle").html('@T("Account.CustomerAddresses.Edit")');
+        $("#dvBreadcrumbsDestination").html($("#dvBreadcrumbsSource").html());
+    });
+</script>
+
+@using (Html.BeginForm())
+{
+
+
+    <div class="features_items my-account-page"><!--features_items--> 
+        <div class="custom-page-box-div">
+            @{
+                    var dataDictAddress = new ViewDataDictionary();
+                    //Merge ModelState (required for validation)
+                    dataDictAddress.ModelState.Merge(ViewData.ModelState);
+                    dataDictAddress.TemplateInfo.HtmlFieldPrefix = "Address";
+                    @Html.Partial("_CreateOrUpdateAddress", Model.Address, dataDictAddress)          
+            }
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="buttons">
+                    <input type="submit" class="button-1 save-address-button btn btn-primary" value="@T("Common.Save")" />                       
+                </div>    
+                </div>
+            </div>
+                
+        </div>
+    </div>
+
+    
+}

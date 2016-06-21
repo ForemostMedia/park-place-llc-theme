@@ -1,0 +1,151 @@
+﻿@model ProductOverviewModel
+@using Nop.Core
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Tax
+@using Nop.Core.Infrastructure
+@using Nop.Web.Extensions
+@using Nop.Web.Models.Catalog;
+
+@helper Text_Truncate(string input, int length)
+{
+    if (input.Length <= length)
+    {
+        @Html.Raw(@input)
+    }
+    else
+    {
+        @Html.Raw(@input.Substring(0, length))<text>...</text>
+    }
+
+
+}
+@helper cart_icon()
+{
+    @Html.Raw("")<i class="fa fa-shopping-cart"></i>
+
+
+}
+
+@{
+    //prepare "Add to cart" AJAX link
+    string addtocartlink = "";
+    var shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart;
+    var quantity = 1;
+    if (Model.ProductPrice.ForceRedirectionAfterAddingToCart)
+    {
+        addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity, forceredirection = Model.ProductPrice.ForceRedirectionAfterAddingToCart });
+    }
+    else
+    {
+        addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity, });
+    }
+    var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
+} 
+<div class="item-inner">
+        <div class="item-img">
+            <div class="item-img-info">
+                <a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })" title="@Model.Name" class="product-image"><img src="@Model.DefaultPictureModel.ImageUrl" title="@Model.DefaultPictureModel.Title" alt="@Model.DefaultPictureModel.AlternateText"></a>
+                @*<div class="new-label new-top-left">New</div>*@
+                <div class="item-box-hover">
+                    <div class="box-inner">
+                        <div class="actions">
+                            @if (!Model.ProductPrice.DisableBuyButton)
+                            {
+                            <div class="add_cart">
+                                <button class="button btn-cart" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
+
+                            </div>
+                            }
+                            <div class="product-detail-bnt">
+                                <a href="@Url.RouteUrl("Product", new {
+                                                                                                      SeName = Model.SeName
+                                                                                                  })" class="button detail-bnt"><span>Go to detail</span></a>
+                            </div>
+                            <span class="add-to-links">
+                                @*<a href="wishlist.html" class="link-wishlist" title="Add to Wishlist"><span>Add to Wishlist</span></a>*@
+                                <a href="javascript:void(0);" class="link-compare add_to_compare" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;" title="@T("Products.Compare.AddToCompareList")"><span>@T("Products.Compare.AddToCompareList")</span></a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item-info">
+            <div class="info-inner">
+                <div class="item-title">
+                    <a href="@Url.RouteUrl("Product", new
+                                                              {
+                                                                  SeName = Model.SeName
+                                                              })" title="@Model.Name">@Text_Truncate(Model.Name, 30)</a>
+                </div>
+                <div class="item-content">
+                                                            @if (Model.ReviewOverviewModel.AllowCustomerReviews)
+                                                            {
+                                                                <div class="rating">
+                                                                    <div class="ratings">
+                                                                        <div class="rating-box">
+                                                                            @{
+                                                                double ratingNumber = 0;
+                                                                int fullStar = 0;
+                                                                double fractionNumber = 0;
+                                                                int fractionStar = 0;
+                                                                int emptyStar = 0;
+                                                                int percentage = 0;
+                                                                if (Model.ReviewOverviewModel.TotalReviews != 0)
+                                                                {
+                                                                    ratingNumber = ((Model.ReviewOverviewModel.RatingSum * 100.0) / Model.ReviewOverviewModel.TotalReviews) / 100.0;
+                                                                }
+                                                                fullStar = (int)ratingNumber;
+                                                                fractionNumber = ratingNumber - fullStar;
+
+                                                                if (fractionNumber > 0.75)
+                                                                {
+                                                                    fullStar++;
+                                                                }
+                                                                else if (fractionNumber > 0.25 && fractionStar < 0.75)
+                                                                {
+                                                                    fractionStar++;
+                                                                }
+                                                                else if (fractionNumber > 0 && fractionNumber < 0.25)
+                                                                {
+                                                                    emptyStar++;
+                                                                }
+                                                                emptyStar += (5 - fullStar - fractionStar);
+                                                                percentage = (20 * fullStar) + (10 * fractionStar);
+                                                                            }
+                                                                            <div class="rating" style="width:@percentage%"></div>
+                                                                        </div>
+                                                                        @if (Model.ReviewOverviewModel.TotalReviews > 0)
+                                                                        {
+                                                                            <a style="margin-left: 10px;" href="@Url.RouteUrl("ProductReviews", new { productId = Model.Id })">@Model.ReviewOverviewModel.TotalReviews @T("Reviews.Overview.Reviews")</a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <a style="margin-left: 10px;" href="@Url.RouteUrl("ProductReviews", new { productId = Model.Id })">@T("Reviews.Overview.ProductList.First")</a>
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                            <div class="item-price">
+                                                                <div class="price-box">
+                                                                    @if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice) || Model.ProductPrice.DisplayTaxShippingInfo)
+                                                                    {
+                                                                        if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+                                                                        {
+                                                                    <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span> </span>
+                                                                        }
+                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        </div>
+            </div>
+        </div>
+    </div>
+
+
+

@@ -1,0 +1,50 @@
+﻿@model IList<ManufacturerModel>
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.Manufacturers").Text);
+}
+@using Nop.Web.Models.Catalog;
+
+<div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display:none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                    <li><strong>@T("Manufacturers")</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#lblPageTitle").html('@T("Manufacturers")');
+        $("#dvBreadcrumbsDestination").html($("#dvBreadcrumbsSource").html());
+    });
+</script>
+<div class="row">
+@foreach (var item in Model)
+{
+    <div class="col-md-3">
+        <div class="product-image-wrapper">
+            <div class="single-products">
+                <div class="productinfo text-center">
+                    <a href="@Url.RouteUrl("Manufacturer", new { SeName = item.SeName })" title="@item.PictureModel.Title">
+                        <img class="category-thumb-image" alt="@item.PictureModel.AlternateText" src="@item.PictureModel.ImageUrl" title="@item.PictureModel.Title" />
+                    </a>
+                    <p>
+                        <a href="@Url.RouteUrl("Manufacturer", new { SeName = item.SeName })" title="@item.PictureModel.Title">
+                            @item.Name
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>
+     

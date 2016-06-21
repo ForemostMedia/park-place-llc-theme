@@ -1,0 +1,34 @@
+﻿@model CurrencySelectorModel
+@using Nop.Web.Models.Common;
+@using Nop.Core;
+@using Nop.Core.Infrastructure;
+@using Nop.Core.Infrastructure.DependencyManagement;
+@if (Model.AvailableCurrencies.Count > 1)
+{
+    var webHelper = EngineContext.Current.Resolve<IWebHelper>();
+     <!-- header - currency -->
+    <div class="dropdown block-company-wrapper hidden-xs">
+        <a role="button" data-toggle="dropdown" data-target="#" class="block-company dropdown-toggle" href="#">
+            @foreach (var just_currency in Model.AvailableCurrencies)
+            {
+                if (just_currency.Id == Model.CurrentCurrencyId)
+                {
+                    @just_currency.CurrencySymbol@:&nbsp;@just_currency.Name
+                }
+            } <span class="caret"></span>
+        </a>
+        <ul class="dropdown-menu" role="menu">
+            @foreach (var currency in Model.AvailableCurrencies)
+            {
+                if (currency.Id != Model.CurrentCurrencyId)
+                {
+                    <li role="presentation"><a role="menuitem" tabindex="-1" href="@webHelper.ModifyQueryString(Url.RouteUrl("ChangeCurrency", new { customercurrency = currency.Id }), "returnurl=" + HttpUtility.UrlEncode(HttpContext.Current.Request.RawUrl), null)">@currency.CurrencySymbol @currency.Name</a></li>
+                }
+            }
+        </ul>
+    </div>
+    <!-- /header - currency -->
+}
+
+
+

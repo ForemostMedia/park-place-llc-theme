@@ -1,0 +1,40 @@
+﻿@model TaxTypeSelectorModel
+@using Nop.Core;
+@using Nop.Core.Domain.Tax;
+@using Nop.Core.Infrastructure;
+@using Nop.Web.Models.Common;
+@{
+    var webHelper = EngineContext.Current.Resolve<IWebHelper>();
+
+    var taxTypes = new List<SelectListItem>();
+    taxTypes.Add(new SelectListItem()
+    {
+        Text = T("Tax.Inclusive").Text,
+        Value = webHelper.ModifyQueryString(Url.RouteUrl("ChangeTaxType", new { customertaxtype = ((int)TaxDisplayType.IncludingTax) }), "returnurl=" + HttpUtility.UrlEncode(HttpContext.Current.Request.RawUrl), null),
+        Selected = Model.CurrentTaxType == TaxDisplayType.IncludingTax
+    });
+    taxTypes.Add(new SelectListItem()
+    {
+        Text = T("Tax.Exclusive").Text,
+        Value = webHelper.ModifyQueryString(Url.RouteUrl("ChangeTaxType", new { customertaxtype = ((int)TaxDisplayType.ExcludingTax) }), "returnurl=" + HttpUtility.UrlEncode(HttpContext.Current.Request.RawUrl), null),
+        Selected = Model.CurrentTaxType == TaxDisplayType.ExcludingTax
+    });
+
+    <div class="dropdown block-company-wrapper hidden-xs">
+        <a role="button" data-toggle="dropdown" data-target="#" class="block-company dropdown-toggle" href="#">
+            @foreach (var just_taxTypes in taxTypes)
+            {
+                if (just_taxTypes.Selected == true)
+                {
+                    @just_taxTypes.Text
+                }
+            } <span class="caret"></span>
+        </a>
+        <ul class="dropdown-menu" role="menu">
+            @foreach (var tax_types in taxTypes)
+            {
+                <li role="presentation"><a role="menuitem" tabindex="-1" href="@tax_types.Value">@tax_types.Text</a></li>
+            }
+        </ul>
+    </div> 
+}

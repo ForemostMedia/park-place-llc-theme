@@ -1,0 +1,31 @@
+﻿@*@Html.Action("BsMenu", "BsMenu", new {area = ""})*@
+@{
+    Layout = "~/Views/Shared/_Root.Head.cshtml";
+
+}
+@Html.Widget("body_start_html_tag_after")
+@*@Html.Partial("_Notifications")*@
+
+@Html.Action("JavaScriptDisabledWarning", "Common")
+<div>
+    <script type="text/javascript">
+            AjaxCart.init(false, '.cart-qty', '.wishlist-qty', '#flyout-cart');
+    </script>
+
+    @*ajax loading window*@
+    <div class="ajax-loading-block-window" style="display: block">
+        <div class="loading-image">
+        </div>
+    </div>
+    @Html.Partial("Header")
+
+    <section class="main-container bounceInUp animated">
+        @Html.Widget("content_before") 
+        @RenderBody()
+    </section>
+    @Html.Widget("content_after")
+    @Html.Action("EuCookieLaw", "Common")
+</div>
+@Html.Action("Footer", "Common")
+
+@Html.Widget("body_end_html_tag_before")

@@ -1,0 +1,23 @@
+﻿@model ShoppingCartModel.DiscountBoxModel
+@using Nop.Web.Models.ShoppingCart;
+@if (Model.Display)
+{
+    <h3>@T("ShoppingCart.DiscountCouponCode")</h3> 
+    <label for="coupon_code">@T("ShoppingCart.DiscountCouponCode.Tooltip")</label> 
+    <input type="text" name="discountcouponcode" class="discountcouponcode input-text fullwidth">
+    <button name="applydiscountcouponcode" value="@T("ShoppingCart.DiscountCouponCode.Button")" class="button coupon " title="@T("ShoppingCart.DiscountCouponCode.Button")" type="submit"><span>@T("ShoppingCart.DiscountCouponCode.Button")</span></button>
+    if (!String.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-info square-box">
+            @Model.Message
+        </div>
+    }
+    if (!String.IsNullOrEmpty(Model.CurrentCode))
+    {
+        <div class="alert alert-info square-box">
+            @string.Format(T("ShoppingCart.DiscountCouponCode.CurrentCode").Text, Model.CurrentCode)
+            @*empty value (little hack for FormValueExistsAttribute)*@
+            <input type="submit" name="removediscountcouponcode" value=" " title="@T("Common.Remove")" class="btn btn-primary get" />
+        </div>
+    }
+}

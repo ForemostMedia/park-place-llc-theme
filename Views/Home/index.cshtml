@@ -1,0 +1,20 @@
+@{
+    Layout = "~/Themes/Series03/Views/Shared/_ColumnsOneHomepage.cshtml";
+    var _topicService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Topics.ITopicService>();
+
+    var homepageImagesTopic = _topicService.GetTopicBySystemName("homepage-images");
+}
+
+@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageText" })
+@Html.Raw(homepageImagesTopic.Body)
+@*@Html.Widget("home_page_bottom")*@
+
+
+
+
+
+
+
+
+
+

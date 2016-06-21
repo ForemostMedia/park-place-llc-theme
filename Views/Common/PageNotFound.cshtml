@@ -1,0 +1,14 @@
+﻿@{
+    Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.PageNotFound").Text);
+}
+<div class="container content-wrapper">
+    <div class="std">
+        <div class="page-not-found">
+            <h2>404</h2>
+            @Html.Action("TopicBlock", "Topic", new { systemName = "PageNotFound" }) 
+        </div>
+    </div>
+</div> 

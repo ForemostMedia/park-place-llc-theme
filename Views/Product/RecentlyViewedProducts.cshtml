@@ -1,0 +1,54 @@
+﻿@model IList<ProductOverviewModel>
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.RecentlyViewedProducts").Text);
+}
+@using Nop.Web.Models.Catalog;
+
+<div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display:none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                    <li><strong>@T("Products.RecentlyViewedProducts")</strong></li> 
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<script>
+    $(document).ready(function () {
+        $("#lblPageTitle").html('@T("Products.RecentlyViewedProducts")');
+        $("#dvBreadcrumbsDestination").html($("#dvBreadcrumbsSource").html());
+    });
+</script>
+
+<div class="features_items">  
+    <div class="custom-page-box-border-less-div">    
+        @if (Model.Count > 0)
+        {  
+            <div class="row category-products">
+                <ul class="products-grid">
+                    @foreach (var product in Model)
+                    {
+                        <li class="item col-lg-4 col-md-3 col-sm-4 col-xs-6">
+                            @Html.Partial("_ProductBox", product)
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info square-box">
+                No Recently Viewed Products are Available
+            </div>
+        }
+
+    </div>
+</div>
+

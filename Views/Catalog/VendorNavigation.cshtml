@@ -1,0 +1,26 @@
+﻿@model VendorNavigationModel
+@using Nop.Web.Models.Catalog;
+@if (Model.Vendors.Count > 0)
+{
+    <div class="block block-layered-nav">
+        <div class="block-title">@T("Vendors")</div>
+        <div class="block-content">
+            <dl id="narrow-by-list2"> 
+                <dd class="last odd">
+                    <ol>
+                        @foreach (var vendor in Model.Vendors)
+                        {
+                            <li>
+                                <a href="@Url.RouteUrl("Vendor", new { SeName = vendor.SeName })">@vendor.Name</a>
+                            </li>
+                        }
+                    </ol>
+                </dd>
+                @if (Model.TotalVendors > Model.Vendors.Count)
+                {
+                    <dt class="last odd"><a href="@Url.RouteUrl("VendorList")">@T("Vendors.ViewAll")</a></dt>
+                } 
+            </dl>
+        </div>
+    </div>
+}

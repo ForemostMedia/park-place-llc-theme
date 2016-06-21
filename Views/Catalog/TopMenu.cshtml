@@ -1,0 +1,197 @@
+﻿@model TopMenuModel
+@using Nop.Core.Domain
+@using Nop.Core.Infrastructure
+@using Nop.Web.Models.Catalog;
+@{
+    var isRtl = this.ShouldUseRtlTheme();
+}
+@helper RenderCategoryLine(CategorySimpleModel category, int level, bool responsiveMobileMenu)
+{
+    var levelClass = "level" + (level);
+    var levelNextClass = "level" + (level + 1);
+    if (category.SubCategories.Count > 0)
+    {
+        <li class="@levelClass parent drop-menu">
+            <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">
+                <span>
+                    @category.Name
+                    @if (category.NumberOfProducts.HasValue)
+                    {
+                        <text> </text>@T("Categories.TotalProducts", category.NumberOfProducts.Value)
+                    }
+                </span>
+            </a>
+            <ul class="@levelNextClass">
+                @foreach (var subCategory in category.SubCategories)
+                {
+                    @RenderCategoryLine(subCategory, level + 1, responsiveMobileMenu)
+                }
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="@levelClass nav-8 level-top">
+            <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })" class="level-top">
+                <span>
+                    @category.Name
+                    @if (category.NumberOfProducts.HasValue)
+                    {
+                        <text> </text>@T("Categories.TotalProducts", category.NumberOfProducts.Value)
+                    }
+                </span>
+            </a>
+        </li>
+    }
+}
+
+@helper RenderCategoryLineMobile(CategorySimpleModel category, int level, bool responsiveMobileMenu)
+{
+    if (category.SubCategories.Count > 0)
+    {
+        <li>
+            <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">@category.Name</a>
+            <ul>
+                @foreach (var subCategory in category.SubCategories)
+                {
+                    @RenderCategoryLine(subCategory, level + 1, responsiveMobileMenu)
+                }
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li>
+            <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">@category.Name</a>
+        </li>
+    }
+}
+
+@{
+    var IsMobileMenu = false;
+    if (TempData["MobileMenu"] != null && Convert.ToBoolean(TempData["MobileMenu"]))
+    {
+        IsMobileMenu = true;
+    }
+}
+
+@{
+    if (!IsMobileMenu)
+    {
+        <div class="mm-toggle-wrap">
+            <div class="mm-toggle"><i class="icon-align-justify"></i><span class="mm-label">Menu</span> </div>
+        </div>
+        <nav>
+            <div class="container">
+                <div class="row">
+                    <div class="nav-inner col-lg-12">
+                        <ul id="nav" class="hidden-xs">
+                            @Html.Widget("header_menu_before")
+                            <li class="level0 parent drop-menu active">
+                                <a href="@Url.RouteUrl("HomePage")"><span>@T("Home")</span></a>
+                            </li>
+                            @if (Model.Categories.Count > 0)
+                            {
+                                foreach (var category in Model.Categories)
+                                {
+                                    @RenderCategoryLine(category, 0, false)
+                                }
+
+                                 <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
+
+                                                                if (Model.BlogEnabled)
+                                                                {
+                                                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Blog")"><span>@T("Blog")</span></a></li>
+                                                                }
+                                                                if (Model.ForumEnabled)
+                                                                {
+                                                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
+                                                                }
+                            }
+                            else
+                            {
+                                //no categories to display? in this case let's diplay some default menu items (should we?)
+                                if (Model.RecentlyAddedProductsEnabled)
+                                {
+                                    <li class="level0 nav-8 level-top">
+                                        <a class="level-top" href="@Url.RouteUrl("RecentlyAddedProducts")"><span>@T("Products.NewProducts")</span></a>
+                                    </li>
+                                }
+                                <li class="level0 nav-8 level-top"><a class="level-top" href="/storage-units"><span>@T("storage.storeunits")</span></a> </li>
+                                <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
+
+                                if (Model.BlogEnabled)
+                                {
+                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Blog")"><span>@T("Blog")</span></a></li>
+                                }
+                                if (Model.ForumEnabled)
+                                {
+                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
+                                }
+                            }
+                              <li class="level0 nav-8 level-top"><a class="level-top" href="/about-us"><span>@T("about.us")</span></a></li>
+                            <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
+                            @Html.Widget("header_menu_after")
+                        </ul>
+                        <div class="menu_top">
+                            @Html.Action("HeaderLinks", "Common")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    }
+    else
+    {
+        <div id="mobile-menu">
+            @*<div class="mm-search">
+                <form name="search">
+                    <div class="input-group">
+                        <div class="input-group-btn">
+                            <button class="btn-default" type="submit"><i class="icon-search"></i></button>
+                        </div>
+                        <input type="text" class="form-control simple" placeholder="Search ..." name="srch-term" id="srch-term">
+                    </div>
+                </form>
+            </div>*@
+            <ul>
+                <li> </li>
+                <li>
+                    <div class="home"><a href="@Url.RouteUrl("HomePage")"><i class="icon-home"></i>@T("Home")</a> </div>
+                </li>
+                @if (Model.Categories.Count > 0)
+                {
+                    foreach (var category in Model.Categories)
+                    {
+                        @RenderCategoryLineMobile(category, 0, false)
+                    }
+                }
+                else
+                {
+                    //no categories to display? in this case let's diplay some default menu items (should we?)
+                    if (Model.RecentlyAddedProductsEnabled)
+                    {
+                        <li>
+                            <a class="level-top" href="@Url.RouteUrl("RecentlyAddedProducts")"><span>@T("Products.NewProducts")</span></a>
+                        </li>
+                    }
+                    <li><a class="level-top" href="@Url.RouteUrl("ProductSearch")"><span>@T("Search")</span></a> </li>
+                    <li><a class="level-top" href="@Url.RouteUrl("CustomerInfo")"><span>@T("Account.MyAccount")</span></a></li>
+                    if (Model.BlogEnabled)
+                    {
+                        <li><a class="level-top" href="@Url.RouteUrl("Blog")"><span>@T("Blog")</span></a></li>
+                    }
+                    if (Model.ForumEnabled)
+                    {
+                        <li><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
+                    }
+                }
+                <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
+            </ul>
+
+
+        </div>
+    }
+}
+
+

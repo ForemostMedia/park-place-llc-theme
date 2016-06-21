@@ -1,0 +1,120 @@
+﻿@model CategoryNavigationModel
+@using Nop.Web.Models.Catalog;
+
+@functions{
+    public bool BreadCrumbContainsCurrentCategoryId(CategorySimpleModel category)
+    {
+        if (Model.CurrentCategoryId == 0)
+            return false;
+
+        if (category.Id == Model.CurrentCategoryId)
+            return true;
+
+        foreach (var subCategory in category.SubCategories)
+        {
+            if (BreadCrumbContainsCurrentCategoryId(subCategory))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+@helper RenderSubCategoryLine(CategorySimpleModel category)
+{
+    <li>
+        <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">
+            @category.Name
+            @if (category.NumberOfProducts.HasValue)
+            {
+                <span class="pull-right">
+                    @if (category.NumberOfProducts <= 9)
+                    {
+                        @:(0@(category.NumberOfProducts.Value))
+                                                }
+                    else
+                    {
+                        @:(@(category.NumberOfProducts.Value))
+                                                }
+                </span>
+            }
+        </a>
+    </li>
+}
+
+@helper RenderCategoryLine(CategorySimpleModel category, bool IsLast)
+{
+    if ((category.Id == Model.CurrentCategoryId || category.SubCategories.Count(BreadCrumbContainsCurrentCategoryId) > 0) && (category.SubCategories.Count > 0))
+    {
+        <li @if (IsLast) { <text> class="last" </text>  } else { <text></text>  }>
+            <a class="active" href="@Url.RouteUrl("Category", new { SeName = category.SeName })">
+                @category.Name
+                @if (category.NumberOfProducts.HasValue)
+                {
+                    <span class="pull-right">
+                        @if (category.NumberOfProducts <= 9)
+                        {
+                            @:(0@(category.NumberOfProducts.Value))
+                                               }
+                        else
+                        {
+                            @:(@(category.NumberOfProducts.Value))
+                                               }
+                    </span>
+                }
+            </a><span class="subDropdown minus"></span>
+            @if (category.Id == Model.CurrentCategoryId || category.SubCategories.Count(BreadCrumbContainsCurrentCategoryId) > 0)
+            {
+                if (category.SubCategories.Count > 0)
+                {
+                    <ul class="level0_415" style="display:block">
+                        @foreach (var subCategory in category.SubCategories)
+                        {
+                            @RenderSubCategoryLine(subCategory)
+                        }
+                    </ul>
+                }
+            }
+        </li>
+    }
+    else
+    {
+        <li>
+            <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">
+                @category.Name
+                @if (category.NumberOfProducts.HasValue)
+                {
+                    <span class="pull-right">
+                        @if (category.NumberOfProducts <= 9)
+                        {
+                            @:(0@(category.NumberOfProducts.Value))
+                                               }
+                        else
+                        {
+                            @:(@(category.NumberOfProducts.Value))
+                                               }
+                    </span>
+                }
+            </a>
+        </li>
+    }
+}
+@if (Model.Categories.Count > 0)
+{
+    <div class="side-nav-categories sidebar">
+        <div class="block-title">@T("Categories")</div>
+        <div class="box-content box-category">
+            <ul>
+                @{ int Count = Model.Categories.Count;
+                 int CurrentIndex = 0; }
+                @foreach (var category in Model.Categories)
+                {
+                    CurrentIndex += 1;
+                    @RenderCategoryLine(category, CurrentIndex == Count)
+                }
+            </ul>
+        </div>
+    </div>
+}

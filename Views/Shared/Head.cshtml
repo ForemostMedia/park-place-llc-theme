@@ -1,0 +1,68 @@
+﻿@using Nop.Core;
+@using Nop.Core.Infrastructure;
+@using Nop.Web.Framework.UI
+@{
+    var supportRtl = EngineContext.Current.Resolve<IWorkContext>().WorkingLanguage.Rtl;
+    if (supportRtl)
+    {
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/green.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/coffee.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/yellow.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/cyan.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/orange.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/jquery.bxslider.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/flexslider.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/owl.theme.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/owl.carousel.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/animate.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/font-awesome.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/bootstrap.min.css");
+        Html.AppendCssFileParts("~/Content/jquery-ui-themes/smoothness/jquery-ui-1.10.3.custom.min.css");
+    }
+    else
+    {
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/green.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/coffee.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/yellow.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/cyan.css");
+        //Html.AppendCssFileParts("~/Themes/Series03/Content/css/orange.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/jquery.bxslider.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/flexslider.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/owl.theme.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/owl.carousel.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/animate.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/font-awesome.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/bootstrap.min.css");
+        Html.AppendCssFileParts("~/Content/jquery-ui-themes/smoothness/jquery-ui-1.10.3.custom.min.css");
+    }
+
+
+
+    @*hitesh maniya
+    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,500,300,700,900' rel='stylesheet' type='text/css'>*@
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    ////add browser specific CSS files
+    //var browser = Request.Browser;
+    //if (browser.Browser == "IE" && browser.MajorVersion == 6)
+    //{
+    //    Html.AppendCssFileParts("~/Themes/DefaultClean/Content/ie6.css");
+    //}
+    //else if (browser.Browser == "IE" && browser.MajorVersion == 7)
+    //{
+    //    Html.AppendCssFileParts("~/Themes/DefaultClean/Content/ie7.css");
+    //}
+    
+    ////add main CSS file
+    //var supportRtl = EngineContext.Current.Resolve<IWorkContext>().WorkingLanguage.Rtl;
+    //if (supportRtl)
+    //{
+    //    Html.AppendCssFileParts("~/Themes/DefaultClean/Content/styles.rtl.css");
+    //}
+    //else
+    //{
+    //    Html.AppendCssFileParts("~/Themes/DefaultClean/Content/styles.css");
+    //}
+}

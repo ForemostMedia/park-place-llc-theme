@@ -1,0 +1,105 @@
+﻿@model ContactUsModel
+@using Nop.Web.Models.Common;
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.ContactUs").Text);
+}
+<div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display:none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                    <li><strong>@T("PageTitle.ContactUs")</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#lblPageTitle").html('@T("PageTitle.ContactUs")');
+        $("#dvBreadcrumbsDestination").html($("#dvBreadcrumbsSource").html());
+    });
+</script>
+
+<div class="features_items">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+            <div class="custom-page-box-div" style="margin-left: 0px; margin-right: 0px;">
+                @if (Model.SuccessfullySent)
+            {
+                    <div class="result alert alert-success square-box">
+                        @Model.Result
+                    </div>
+                }
+                else
+                {
+                    using (Html.BeginForm())
+                    {
+                        <div class="message-error">
+                            @Html.ValidationSummary(true)
+                        </div>
+                        <div class="form-fields">
+                            <div class="inputs-left">
+
+                                <div class="form-group row">
+                                    @Html.LabelFor(model => model.FullName, new { @class = "col-md-3 control-label" }, ":")
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.FullName, new { @class = "form-control", placeholder = T("ContactUs.FullName.Hint") })
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        @Html.ValidationMessageFor(model => model.FullName)
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    @Html.LabelFor(model => model.Email, new { @class = "col-md-3 control-label" }, ":")
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = T("ContactUs.Email.Hint") })
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        @Html.ValidationMessageFor(model => model.Email)
+                                    </div>
+                                </div>
+                                @if (Model.DisplayCaptcha)
+                                {
+                                    <div class="captcha-box">
+                                        @Html.Raw(Html.GenerateCaptcha())
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="form-group row">
+                                @Html.LabelFor(model => model.Enquiry, new { @class = "col-md-3 control-label" }, ":")
+                                <div class="col-md-9">
+                                    @Html.TextAreaFor(model => model.Enquiry, new { @class = "enquiry form-control", placeholder = T("ContactUs.Enquiry.Hint"), @style = "margin-top:0px;" })
+                                </div>
+                                <div class="col-md-offset-3 col-md-9">
+                                    @Html.ValidationMessageFor(model => model.Enquiry)
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <input type="submit" name="send-email" class="button-1 register-next-step-button btn btn-primary" value="@T("ContactUs.Button")" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+            @Html.Action("TopicBlock", "Topic", new { systemName = "ContactUs" })
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

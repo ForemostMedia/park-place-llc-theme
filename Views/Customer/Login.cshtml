@@ -1,0 +1,134 @@
+﻿@model LoginModel
+@using Nop.Web.Models.Customer;
+@using Nop.Core;
+@using Nop.Core.Infrastructure;
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.Login").Text);
+
+    //register URL with return URL (if specified)
+    var registerUrl = Url.RouteUrl("Register");
+    if (!String.IsNullOrEmpty(this.Context.Request.QueryString["returnUrl"]))
+    {
+        var webHelper = EngineContext.Current.Resolve<IWebHelper>();
+        registerUrl = webHelper.ModifyQueryString(registerUrl, "returnurl=" + HttpUtility.UrlEncode(this.Context.Request.QueryString["returnUrl"]), null);
+    }
+}
+<div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <ul>
+                    <li class="home"><a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                    <li><strong>@T("PageTitle.Login")</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#lblPageTitle").html('@T("Account.Login.Welcome")');
+        $("#dvBreadcrumbsDestination").html($("#dvBreadcrumbsSource").html());
+    });
+</script>
+<div class="features_items my-account-page">
+    <div class="custom-page-box-div" style="margin-left: 0px; margin-right: 0px;">
+        @Html.Partial("_ExternalAuthentication.AssociateMessage")
+        @Html.Partial("_ExternalAuthentication.Errors")
+        <section class="main-container col1-layout wow bounceInUp animated">
+            <div class="main">
+                <div class="account-login">
+                    <fieldset class="col2-set">
+                        <legend>Login or Create an Account</legend>
+                        <div class="col-1 new-users">
+                            @if (Model.CheckoutAsGuest)
+                            {
+                                <strong>@T("Account.Login.CheckoutAsGuestOrRegister")</strong>
+                                <div class="content">
+                                    <p>@Html.Action("TopicBlock", "Topic", new { systemName = "CheckoutAsGuestOrRegister" })</p>
+                                    <div class="buttons-set">
+                                        <button class="button create-account" onclick="location.href='@Url.RouteUrl("Checkout")'"><span>@T("Account.Login.CheckoutAsGuest")</span></button>
+                                        <button class="button create-account" onclick="location.href='@registerUrl'"><span>@T("Account.Register")</span></button>
+                                    </div>
+                                </div>  
+                            }
+                            else
+                            {
+                                <strong>@T("Account.Login.NewCustomer")</strong>
+                                <div class="content">
+                                    <p>@T("Account.Login.NewCustomerText")</p>
+                                    <div class="buttons-set">
+                                        <button class="button create-account" onclick="location.href='@registerUrl'"><span>@T("Account.Register")</span></button>
+                                    </div>
+                                </div>  
+                            }
+                        </div>
+                        <div class="col-2 registered-users">
+                            <strong>@T("Account.Login.ReturningCustomer")</strong>
+                            <div class="content">
+                                @using (Html.BeginForm())
+                                {
+                                    <p>If you have an account with us, please log in.</p>
+                                    @Html.ValidationSummary(true, T("Account.Login.Unsuccessful").Text)
+                                    <ul class="form-list">
+                                        @if (Model.UsernamesEnabled)
+                                        {
+                                            <li>
+                                                <label for="pass">@Html.LabelFor(m => m.Username, new { @class = "" }, ":") <span class="required">*</span></label>
+                                                <br>
+                                                <input type="password" title="Password" id="pass" class="input-text" name="login[password]">
+                                                @Html.TextBoxFor(m => m.Username, new { @class = "input-text", autofocus = "autofocus" })
+                                                @Html.ValidationMessageFor(m => m.Username)
+                                            </li> 
+                                        }
+                                        else
+                                        {
+                                            <li>
+                                                <label for="email">@Html.LabelFor(m => m.Email, new { @class = "" }, ":") <span class="required">*</span></label>
+                                                <br>
+                                                @Html.TextBoxFor(m => m.Email, new { @class = "input-text", autofocus = "autofocus" })
+                                                @Html.ValidationMessageFor(m => m.Email)
+                                            </li> 
+                                        }
+                                        <li>
+                                            <label for="pass">@Html.LabelFor(m => m.Password, new { @class = "" }, ":") <span class="required">*</span></label>
+                                            <br>
+                                            @Html.PasswordFor(m => m.Password, new { @class = "input-text" })
+                                            @Html.ValidationMessageFor(m => m.Password)
+                                        </li>
+                                        @if (Model.DisplayCaptcha)
+                                        {
+                                            <li>
+                                                <div class="captcha-box">
+                                                    @Html.Raw(Html.GenerateCaptcha())
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
+                                    @Html.CheckBoxFor(m => m.RememberMe) @:&nbsp; @Html.LabelFor(m => m.RememberMe)
+                                    <div class="buttons-set">
+                                        <button id="send2" name="send" type="submit" class="button login"><span>@T("Account.Login.LoginButton")</span></button>
+                                        @Html.RouteLink(T("Account.Login.ForgotPassword").Text, "PasswordRecovery", new { @class = "forgot-word" })
+                                    </div> 
+                                }
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </section>
+    </div>
+    @Html.Action("ExternalMethods", "ExternalAuthentication")
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        @Html.Action("TopicBlock", "Topic", new { systemName = "LoginRegistrationInfo" })
+    </div>
+</div>
+
+
+

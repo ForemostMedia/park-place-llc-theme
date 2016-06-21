@@ -1,0 +1,13 @@
+﻿@model PollModel
+@using Nop.Web.Models.Polls;
+
+<div class="brands_products"><!--brands_products-->
+    <h2 class="title" style="margin-left:0px; margin-right:0px;">@T("Polls.Title")</h2>
+    <div class="brands-name">
+        <div class="custom-page-box-border-less-div">
+            @Html.Partial("_Poll", Model)    
+        </div>
+        
+    </div>
+</div>
+

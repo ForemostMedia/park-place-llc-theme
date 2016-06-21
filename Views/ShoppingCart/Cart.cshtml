@@ -1,0 +1,32 @@
+﻿@model ShoppingCartModel
+@using Nop.Web.Models.Checkout
+@using Nop.Web.Models.ShoppingCart;
+@{
+    Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.ShoppingCart").Text);
+}
+@if (!Model.OnePageCheckoutEnabled)
+{
+    @Html.Action("CheckoutProgress", "Checkout", new { step = CheckoutProgressStep.Cart })
+}
+<div class="main container">
+    <div class="col-main">
+        <div class="cart">
+            <div class="page-title">
+                <h2>@T("ShoppingCart")</h2>
+            </div>
+            @Html.Partial("OrderSummary", Model)
+        </div>
+        @if (Model.IsEditable)
+        {
+            @Html.Action("CrossSellProducts", "Product") 
+        }
+    </div>
+</div>
+
+
+
+
+

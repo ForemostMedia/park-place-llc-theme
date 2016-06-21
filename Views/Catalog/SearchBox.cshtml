@@ -1,0 +1,50 @@
+﻿@model SearchBoxModel
+@using Nop.Web.Models.Catalog;
+@using (Html.BeginRouteForm("ProductSearch", FormMethod.Get, new { id="frmSearch" ,onsubmit = "return check_small_search_form()" }))
+{ 
+    <input type="text" id="search" @(Model.AutoCompleteEnabled ? Html.Raw(" autocomplete=\"off\"") : null)
+           value="@T("Search.SearchBox.Tooltip")" name="q" onfocus="if(this.value=='@T("Search.SearchBox.Tooltip")')this.value=''" onblur="if(this.value=='') {this.value = '@T("Search.SearchBox.Tooltip")';}" />
+    <button id="btnSearch" type="button" class="search-btn-bg"><span class="glyphicon glyphicon-search"></span>&nbsp;</button> 
+
+    <script type="text/javascript"> 
+        function check_small_search_form() {
+            var search_terms = $("#search");
+            if (search_terms.val() == "") {
+                alert('@Html.Raw(HttpUtility.JavaScriptStringEncode(T("Search.EnterSearchTerms").Text))');
+                search_terms.focus();
+                return false;
+            }
+
+            return true;
+        }
+        @if (Model.AutoCompleteEnabled)
+            {
+                <text>
+        $(function () {
+            $('#search').autocomplete({
+                delay: 500,
+                minLength: @(Model.SearchTermMinimumLength.ToString()),
+                source: '@(Url.RouteUrl("ProductSearchAutoComplete"))',
+                select: function( event, ui ) {
+                    $("#search").val(ui.item.label);
+                    setLocation(ui.item.producturl);
+                    return false;
+                }
+            }).data("ui-autocomplete")._renderItem = function( ul, item ) {
+                        var t = item.label;
+                        //html encode
+                        t = htmlEncode(t);
+                        return $("<li></li>")
+                        .data("item.autocomplete", item)
+                        .append("<a>@(Model.ShowProductImagesInSearchAutoComplete ? Html.Raw("<img src='\" + item.productpictureurl + \"'>") : null)" + t + "</a>")
+                    .appendTo(ul);
+            };
+            $("#btnSearch").click(function () {
+                $( "#frmSearch" ).submit();
+            });
+        });
+        </text>
+            }
+    </script>
+    @Html.Widget("searchbox")
+}

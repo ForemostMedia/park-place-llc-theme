@@ -1,0 +1,74 @@
+﻿@model MiniShoppingCartModel
+@using Nop.Web.Models.ShoppingCart;
+<div class="top-cart-content" style="display: none;">
+    <div id="flyout-cart" class="block-subtitle">
+        <div class="top-subtotal">@Html.Raw(string.Format(T("ShoppingCart.Mini.ItemsText").Text, string.Format("<a style=\"padding:0px; display:inline;\" href=\"{0}\" class=\"items sitecolor\">{1}</a>", Url.RouteUrl("ShoppingCart"), string.Format(T("ShoppingCart.Mini.Items").Text, Model.TotalProducts))))</div>
+     
+        @if (Model.TotalProducts > 0)
+        {
+            <ul class="mini-products-list" id="cart-sidebar"> 
+                @for (int i = 0; i < Model.Items.Count; i++)
+                {
+                    var item = Model.Items[i];
+                    <li class="item">
+                        <div class="item-inner">
+                            @if (Model.ShowProductImages)
+                            {
+                                <a class="product-image" title="@item.Picture.Title" href="@Url.RouteUrl("Product", new { SeName = item.ProductSeName })">
+                                    <img alt="@item.Picture.AlternateText" src="@item.Picture.ImageUrl" title="@item.Picture.Title">
+                                </a>
+                            }
+                            <div class="product-details">
+                                <div class="access">
+                                    <a class="btn-remove1" title="Remove This Item" href="#" data-itemid="@item.Id">Remove</a>
+                                </div>
+                                <strong>@item.Quantity</strong> x <span class="price">@item.UnitPrice</span>
+                                <p class="product-name"><a href="@Url.RouteUrl("Product", new { SeName = item.ProductSeName })">@item.ProductName</a></p>
+                                @if (!String.IsNullOrEmpty(item.AttributeInfo))
+                                {
+                                    <p>
+                                        @Html.Raw(item.AttributeInfo)
+                                    </p>
+                                }
+                            </div>
+                        </div>
+                    </li>
+                }
+                <li class='item'>
+                    <div class="pull-right">
+                        Subtotal: <span class="price">@Model.SubTotal</span>
+                    </div>
+                </li>
+                
+            </ul>
+            if (Model.TotalProducts > 0)
+            { 
+                if (Model.DisplayShoppingCartButton)
+                {
+                    <div class="actions">
+                        <button class="btn-checkout" title="@T("ShoppingCart.Mini.ViewCart")" type="button" onclick="setLocation('@(Url.RouteUrl("ShoppingCart"))')"><span>@T("ShoppingCart.Mini.ViewCart")</span></button>
+                    </div>
+                }
+                if (Model.DisplayCheckoutButton)
+                {
+                    var checkoutUrl = "";
+                    if (Model.AnonymousCheckoutAllowed && Model.CurrentCustomerIsGuest)
+                    {
+                        checkoutUrl = Url.RouteUrl("LoginCheckoutAsGuest", new { returnUrl = Url.RouteUrl("ShoppingCart") });
+                    }
+                    else
+                    {
+                        checkoutUrl = Url.RouteUrl("Checkout");
+                    }
+                    <div class="actions">
+                        <button class="btn-checkout" title="@T("Checkout.Button")" type="button" onclick="setLocation('@checkoutUrl')"><span>@T("Checkout.Button")</span></button>
+                    </div>
+                }
+            }
+        }
+        else
+        {
+            <div style="padding:10px;"> @T("ShoppingCart.Mini.NoItems")</div>
+        } 
+    </div>
+</div>

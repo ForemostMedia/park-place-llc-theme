@@ -1,0 +1,43 @@
+﻿@model CustomerOrderListModel
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.Account").Text);
+}
+@using Nop.Web.Models.Customer
+@using Nop.Web.Models.Order;
+@section left
+{
+    @Html.Action("CustomerNavigation", "Customer", new { selectedTabId = CustomerNavigationEnum.Enquiry })
+}
+<div class="features_items my-account-page">
+    <h2 class="title text-center">@T("Account.MyAccount") - @T("Account.CustomerEnquiries")</h2>
+    <div class="custom-page-box-div"> 
+        <div class="order-list">
+            @if (Model.Orders.Count > 0)
+            {
+                foreach (var order in Model.Orders)
+                {
+                    <div class="section order-item">
+                        <div class="title">
+                            <strong>@T("Account.CustomerEnquiries.OrderNumber"): @order.Id</strong>
+                        </div>
+                        <ul class="info">
+                            <li>@T("Account.CustomerEnquiries.OrderStatus"): @order.OrderStatus</li>
+                            <li>@T("Account.CustomerEnquiries.OrderDate"): @order.CreatedOn.ToString()</li>
+                            <li>@T("Account.CustomerEnquiries.OrderTotal"): @order.OrderTotal</li>
+                        </ul>
+                        <div class="buttons"> 
+                            <input type="button" value="@T("Account.CustomerEnquiries.OrderDetails")" class="btn btn-primary order-details-button" onclick="setLocation('@Url.RouteUrl("EnquiryDetails", new { orderId = order.Id })')" />
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                @T("Account.CustomerEnquiries.NoOrders")
+            }
+        </div>
+    </div>
+</div>

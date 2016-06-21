@@ -1,0 +1,29 @@
+﻿@model IList<BlogPostYearModel>
+@using Nop.Web.Models.Blogs;
+@if (Model.Count > 0)
+{
+    <div class="side-nav-categories sidebar">
+        <div class="block-title">@T("Blog.Archive")</div>
+        <div class="box-content box-category">
+            <ul>
+                @foreach (var yearItem in Model)
+                {
+                    <li>
+                        <a class="active" href="javascript:void(0);">@(yearItem.Year)</a> <span class="subDropdown minus"></span>
+                        <ul style="display:block">
+                            @foreach (var monthItem in yearItem.Months)
+                            {
+                                <li>
+                                    <a href="@Url.RouteUrl("BlogByMonth", new { month = yearItem.Year + "-" + monthItem.Month })">
+                                        @(new DateTime(yearItem.Year, monthItem.Month, 1).ToString("MMMM"))
+                                        <span class="pull-right">(@(monthItem.BlogPostCount))</span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

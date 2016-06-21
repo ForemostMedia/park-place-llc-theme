@@ -1,0 +1,271 @@
+﻿@model ShoppingCartModel
+@using Nop.Core
+@using Nop.Core.Infrastructure
+@using Nop.Web.Models.ShoppingCart;
+@{
+    var webHelper = EngineContext.Current.Resolve<IWebHelper>();
+}
+
+@Html.Widget("order_summary_content_before")
+@Html.Partial("_OrderReviewData", Model.OrderReviewData)
+@if (Model.Items.Count > 0)
+{
+    
+        if (Model.Warnings.Count > 0)
+        {
+            <div class="alert alert-danger square-box ">
+                @for (int i = 0; i < Model.Warnings.Count; i++)
+                {
+                    <div>@Model.Warnings[i]</div>
+                }
+            </div>
+        }
+        using (Html.BeginRouteForm("ShoppingCart", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="table-responsive">
+                <table class="data-table cart-table" id="shopping-cart-table">
+                    <thead>
+                        <tr class="first last">
+                            @if (Model.ShowSku)
+                            {
+                                <th rowspan="1">
+                                    @T("ShoppingCart.SKU")
+                                </th>
+                            }
+                            @if (Model.ShowProductImages)
+                            {
+                                <th rowspan="1" colspan="2">@T("ShoppingCart.Product(s)")</th>
+                            }
+                            else
+                            {
+                                <th rowspan="1">
+                                    @T("ShoppingCart.Product(s)")
+                                </th>   
+                            } 
+                            <th rowspan="1">
+                                @T("ShoppingCart.UnitPrice")
+                            </th>
+                            <th rowspan="1" class="a-center">
+                                @T("ShoppingCart.Quantity")
+                            </th>
+                            <th rowspan="1">
+                                @T("ShoppingCart.ItemTotal")
+                            </th>
+                            @if (Model.IsEditable)
+                            {
+                                <th rowspan="1">&nbsp;
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+                    @if (Model.IsEditable)
+                    {
+                        <tfoot>
+                            <tr class="first last">
+                                <td class="a-left last" colspan="8">
+                                    <button type="submit" name="continueshopping" value="@T("ShoppingCart.ContinueShopping")" class="button btn-continue">@T("ShoppingCart.ContinueShopping")</button>
+                                    <button type="submit" name="updatecart" value="@T("ShoppingCart.UpdateCart")" class="button btn-update" >@T("ShoppingCart.UpdateCart")</button>
+                                </td>
+                            </tr>
+                            <tr class="first last">
+                                <td class="a-left last" colspan="8">
+                                    @Html.Partial("_CheckoutAttributes", Model.CheckoutAttributes, new ViewDataDictionary())
+                                    @if (!String.IsNullOrEmpty(Model.CheckoutAttributeInfo))
+                                    {
+                                        <div class="selected-checkout-attributes">
+                                            @Html.Raw(Model.CheckoutAttributeInfo)
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        </tfoot>
+                    }
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr class="border-row">
+                                @if (Model.ShowSku)
+                                {
+                                    <td class="">
+
+                                        <input name="" type="text" value="@(item.Sku)" class="square-box inheri-width sku"  />
+
+                                    </td>
+                                }
+                                @if (Model.ShowProductImages)
+                                {
+                                    <td class="image">
+                                        <a class="product-image" title="@item.ProductName" href="@Url.RouteUrl("Product", new { SeName = item.ProductSeName })">
+                                            <img alt="@item.Picture.AlternateText" src="@item.Picture.ImageUrl" title="@item.Picture.Title"></a>
+                                    </td> 
+                                }
+                                <td>
+                                    <h2 class="product-name"><a href="@Url.RouteUrl("Product", new { SeName = item.ProductSeName })">@item.ProductName</a> </h2>
+                                    @if (!String.IsNullOrEmpty(item.AttributeInfo))
+                                    {
+                                        <div class="attributes">
+                                            @Html.Raw(item.AttributeInfo)
+                                        </div>
+                                    }
+                                    @if (!String.IsNullOrEmpty(item.RecurringInfo))
+                                    {
+                                        <div class="recurring-info">
+                                            @Html.Raw(item.RecurringInfo)
+                                        </div>
+                                    }
+                                    @if (item.Warnings.Count > 0)
+                                    {
+                                
+                                        <div class="alert alert-danger square-box">
+                                            @for (int i = 0; i < item.Warnings.Count; i++)
+                                            {
+                                                <div>@item.Warnings[i]</div>
+                                            }
+                                        </div>
+                                
+                                    } 
+                                </td> 
+                                <td class="a-center hidden-table"><span class="cart-price"><span class="price">@item.UnitPrice</span> </span></td>
+                                <td class="a-center movewishlist">
+                                    @if (Model.IsEditable)
+                                    {
+                                        if (item.AllowedQuantities.Count > 0)
+                                        {
+                                        <select name="itemquantity@(item.Id)" class=" square-box">
+                                            @foreach (var qty in item.AllowedQuantities)
+                                            {
+                                                <option selected="@qty.Selected" value="@qty.Value">@qty.Value</option>
+                                            }
+                                        </select>
+                                        }
+                                        else
+                                        {
+                                        <input name="itemquantity@(item.Id)" type="text" value="@(item.Quantity)" class="input-text qty"  />
+                                        }
+
+                                    }
+                                    else
+                                    {
+                                        <span>@item.Quantity</span>
+                                    }
+                                </td>
+                                <td class="a-center movewishlist"><span class="cart-price"><span class="price">@item.SubTotal</span></span>
+                                    @if (!String.IsNullOrEmpty(item.Discount))
+                                    {
+                                        <div class="discount">
+                                            @T("ShoppingCart.ItemYouSave"): @item.Discount
+                                        </div>
+                                    }
+                                </td>
+                                @if (Model.IsEditable)
+                                {
+                                    <td class="a-center last">
+                                        <input type="checkbox" name="removefromcart" style="display:none;" value="@(item.Id)" />
+                                        <button type="submit" class="button remove-item" name="removefromcart@(item.Id)" value="@T("ShoppingCart.Remove")" id="removefromcart@(item.Id)"><i class="icon-remove"></i></button>
+                                        @if (Model.IsEditable && item.AllowItemEditing)
+                                        {
+                                            var editCartItemUrl = Url.RouteUrl("Product", new { SeName = item.ProductSeName });
+                                            editCartItemUrl = webHelper.ModifyQueryString(editCartItemUrl, "updatecartitemid=" + item.Id, null); 
+                                             <a title="@T("Common.Edit")" class="edit-bnt" href="@editCartItemUrl"></a> 
+                                        } 
+                                    </td> 
+                                }
+
+                            </tr>
+                            
+                        }
+                    </tbody>
+                </table>
+            </div> 
+            <div class="cart-collaterals row" style="margin:0px;">
+                @if (Model.IsEditable)
+                {
+                    <div class="col-sm-4">
+                        @Html.Partial("EstimateShipping", Model.EstimateShipping)
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="discount">
+                            @Html.Partial("_DiscountBox", Model.DiscountBox)
+                            @Html.Partial("_GiftCardBox", Model.GiftCardBox)
+                            @Html.Widget("order_summary_content_deals")
+                        </div>
+                    </div>
+                }
+                <div class="totals col-sm-4">
+                    <h3>Shopping Cart Total</h3>
+                    <div class="inner">
+                        @Html.Action("OrderTotals", "ShoppingCart", new { isEditable = Model.IsEditable })
+                        @if (Model.IsEditable)
+                        {
+                            if (!String.IsNullOrEmpty(Model.MinOrderSubtotalWarning))
+                            {
+                            <div>
+                                <div class="alert alert-danger square-box min-amount-warning">
+                                    @Model.MinOrderSubtotalWarning
+                                </div>
+                            </div>
+                            }
+                        }
+                        @if (Model.IsEditable)
+                        {
+                            if (Model.TermsOfServiceOnShoppingCartPage)
+                            {
+                            <div id="terms-of-service-warning-box" title="@T("Checkout.TermsOfService")" style="display:none;">
+                                <p>@T("Checkout.TermsOfService.PleaseAccept")</p>
+                            </div>
+                            <br />
+                            <div class="terms-of-service">
+                                <input id="termsofservice" type="checkbox" name="termsofservice" />
+                                @T("Checkout.TermsOfService.IAccept")
+                                <span class="read" onclick="javascript:OpenWindow('@Url.RouteUrl("TopicPopup", new { SystemName = "conditionsofUse" })', 450, 500, true)"><a>@T("Checkout.TermsOfService.Read")</a></span>
+                            </div>
+                            <br />
+                            }
+                        }
+                        <ul class="checkout">
+                            <li>
+                                @if (String.IsNullOrEmpty(Model.MinOrderSubtotalWarning))
+                                {
+                                    <script type="text/javascript">
+                                        $(document).ready(function () {
+                                            $('#checkout').click(function () {
+                                                //terms of service
+                                                var termOfServiceOk = true;
+                                                if ($('#termsofservice').length > 0) {
+                                                    //terms of service element exists
+                                                    if (!$('#termsofservice').is(':checked')) {
+                                                        $("#terms-of-service-warning-box").dialog();
+                                                        termOfServiceOk = false;
+                                                    } else {
+                                                        termOfServiceOk = true;
+                                                    }
+                                                }
+                                                return termOfServiceOk;
+                                            });
+                                        });
+                                    </script>
+                                    <button type="submit" id="checkout" name="checkout" value="checkout" class="button btn-proceed-checkout">
+                                        <span>@T("Checkout.Button")</span>
+                                    </button> 
+                                }
+                                <div class="addon-buttons">
+                                    @*Payment method buttons (e.g. GoogleCheckoutButton, Paypal Express)*@
+                                    @Html.Partial("_ButtonPaymentMethod", Model)
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+    
+    
+}
+else
+{   
+    <div class="custom-page-box-div">
+        @T("ShoppingCart.CartIsEmpty")
+    </div>
+}
+@Html.Widget("order_summary_content_after")

@@ -1,0 +1,22 @@
+﻿@model PopularProductTagsModel
+@using Nop.Web.Models.Catalog;
+@if (Model.Tags.Count > 0)
+{
+    <div class="block block-layered-nav">
+        <div class="block-title">@T("Products.Tags.Popular")</div>
+        <div class="block-content">
+            <dl id="narrow-by-list2"> 
+                <dd class="last odd">
+                    @foreach (var item in Model.Tags)
+                    {
+                        <a href="@Url.RouteUrl("ProductsByTag", new { productTagId = item.Id, SeName = item.SeName })" style="font-size:@(Model.GetFontSize(item))%;">@item.Name</a>
+                    }
+                </dd>
+                @if (Model.TotalTags > Model.Tags.Count)
+                {
+                    <dt class="last odd"><a href="@Url.RouteUrl("ProductTagsAll")">@T("Products.Tags.Popular.ViewAll")</a></dt>
+                }
+            </dl>
+        </div>
+    </div> 
+}

@@ -1,0 +1,64 @@
+﻿@model LanguageSelectorModel
+@using Nop.Web.Models.Common;
+@using Nop.Core;
+@using Nop.Core.Infrastructure;
+@if (Model.AvailableLanguages.Count > 1)
+{
+    var webHelper = EngineContext.Current.Resolve<IWebHelper>();
+
+    if (Model.UseImages)
+    {
+        <div class="dropdown block-company-wrapper hidden-xs">
+            <a role="button" data-toggle="dropdown" data-target="#" class="block-company dropdown-toggle" href="#">
+                @foreach (var lang in Model.AvailableLanguages)
+                {
+                    if (lang.Id == Model.CurrentLanguageId)
+                    {
+                        <img src="@Url.Content("~/Content/Images/flags/" + @lang.FlagImageFileName) " /> @lang.Name
+                    }
+                } <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu" role="menu">
+                @foreach (var lang in Model.AvailableLanguages)
+                {
+                    if (lang.Id != Model.CurrentLanguageId)
+                    {
+                        <li role="presentation">
+                            <a role="menuitem" tabindex="-1" href="@webHelper.ModifyQueryString(Url.RouteUrl("ChangeLanguage", new { langid = lang.Id }), "returnurl=" + HttpUtility.UrlEncode(HttpContext.Current.Request.RawUrl), null)" title="@lang.Name">
+                                <img title='@lang.Name' alt='@lang.Name' @(lang.Id == Model.CurrentLanguageId ? " class=selected" : null)
+                                     src="@Url.Content("~/Content/Images/flags/" + @lang.FlagImageFileName) " /> @lang.Name
+                                </a>
+                            </li>
+                    }
+                }
+            </ul>
+        </div> 
+    }
+    else
+    {
+        var languages = Model.AvailableLanguages.Select(lang => new SelectListItem
+        {
+            Text = lang.Name,
+            Value = webHelper.ModifyQueryString(Url.RouteUrl("ChangeLanguage", new { langid = lang.Id }), "returnurl=" + HttpUtility.UrlEncode(HttpContext.Current.Request.RawUrl), null),
+            Selected = lang.Id.Equals(Model.CurrentLanguageId)
+        });
+        <div class="dropdown block-company-wrapper hidden-xs">
+            <a role="button" data-toggle="dropdown" data-target="#" class="block-company dropdown-toggle" href="#">
+                @foreach (var just_language in languages)
+                {
+                    if (just_language.Selected == true)
+                    {
+                @just_language.Text
+                    }
+                } <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu" role="menu">
+                @foreach (var language in languages)
+                {
+                <li role="presentation"><a role="menuitem" tabindex="-1" href="@language.Value">@language.Text</a></li>
+                }
+            </ul>
+        </div>
+    }
+}
+

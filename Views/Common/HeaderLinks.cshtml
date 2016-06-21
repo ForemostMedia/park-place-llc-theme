@@ -1,0 +1,68 @@
+﻿@model HeaderLinksModel
+@using Nop.Web.Models.Common;
+
+@if (Model.ShoppingCartEnabled)
+{
+    <div class="top-cart-contain pull-right">
+        <!-- Top Cart -->
+        <div class="mini-cart">
+            <div data-toggle="dropdown" data-hover="dropdown" class="basket dropdown-toggle"><a href="#"><span class="cart-qty hidden-xs">(@Model.ShoppingCartItems)</span></a></div>
+            <div>
+                @Html.Action("FlyoutShoppingCart", "ShoppingCart")
+            </div>
+        </div>
+        <!-- Top Cart -->
+    </div>
+}
+
+@if (Model.AllowPrivateMessages)
+{
+    <div class="shop-menu">
+        <ul class="nav navbar-nav">
+            <li>
+                <a href="@Url.RouteUrl("PrivateMessages", new { tab = "" })"><i class="fa fa-envelope"></i> @T("PrivateMessages.Inbox")</a>
+                @Model.UnreadPrivateMessages
+            </li>
+            @if (!string.IsNullOrEmpty(Model.AlertMessage))
+            {
+                <script type="text/javascript">
+                    $(document).ready(function () {
+                        displayPopupNotification('@Html.Raw(HttpUtility.JavaScriptStringEncode(Model.AlertMessage))', 'success', false);
+                    });
+                </script>
+            }
+        </ul>
+    </div>
+}
+@if (Model.ShoppingCartEnabled)
+{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#flyout-cart').slimScroll({
+                color: 'rgba(0, 0, 0, 0.75)',
+                size: '10px',
+                height: '300px'
+            });
+        });
+
+        $("#flyout-cart-parent").on("click", '.remove-item-cart-btn', function () {
+            var $this = $(this);
+            $.ajax(
+            {
+                url: "@Url.Action("RemoveProductFromCart_Catalog", "ShoppingCart")",
+                type: 'POST',
+                data: { id: $this.data('itemid') },
+                success: function (data, textStatus, jqXHR) {
+                    $("#flyout-cart").replaceWith(data.updateflyoutcartsectionhtml);
+                    jQuery.each($(".cart-qty"), function (i, val) {
+                        $(val).text(data.updatetopcartsectionhtml);
+                    });
+                    if (data.success == true) {
+                        displayBarNotification(data.message, 'success', 3500);
+                    }
+                }
+            });
+        });
+    </script>
+}
+
