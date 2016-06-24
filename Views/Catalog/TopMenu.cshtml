@@ -107,6 +107,8 @@
                                                                 {
                                                                     <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
                                                                 }
+
+
                             }
                             else
                             {
@@ -131,6 +133,7 @@
                             }
                               <li class="level0 nav-8 level-top"><a class="level-top" href="/about-us"><span>@T("about.us")</span></a></li>
                             <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
+                            <li class="level0 nav-8 level-top"><a class="level-top" href="/locations"><span>@T("Locations")</span></a></li>
                             @Html.Widget("header_menu_after")
                         </ul>
                         <div class="menu_top">
@@ -165,6 +168,7 @@
                     {
                         @RenderCategoryLineMobile(category, 0, false)
                     }
+
                 }
                 else
                 {
@@ -186,7 +190,11 @@
                         <li><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
                     }
                 }
+                <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
                 <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
+                 <li class="level0 nav-8 level-top"><a class="level-top" href="/locations"><span>@T("Locations")</span></a></li>
+
+
             </ul>
 
 

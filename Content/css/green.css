@@ -12816,5 +12816,20 @@ span.op-number {
 	border: none;
 	float: none!important;
 	width: 100%!important;
-	margin-bottom: 300px;
+	/*margin-bottom: 300px;*/
+}
+
+#home {
+	margin-bottom: 20px;
+}
+
+.map-group{
+	padding: 15px 0;
+	border: 1px solid #ddd;
+	margin-bottom: 10px;
+}
+
+.map-info {
+
+
 }

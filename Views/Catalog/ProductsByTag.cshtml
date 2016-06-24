@@ -13,8 +13,8 @@
             <div class="col-xs-12">
                 <ul>
                     <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
-                    <li><a title="@T("Products.Tags.Popular")" href="@Url.RouteUrl("ProductTagsAll")">@T("Products.Tags.Popular")</a><span>» </span></li> 
-                    <li><strong>@String.Format(T("Products.Tags.ProductsTaggedWith").Text, Model.TagName)</strong></li> 
+                    <li><a title="@T("Products.Tags.Popular")" href="@Url.RouteUrl("ProductTagsAll")">@T("Products.Tags.Popular")</a><span>» </span></li>
+                    <li><strong>@String.Format(T("Products.Tags.ProductsTaggedWith").Text, Model.TagName)</strong></li>
                 </ul>
             </div>
         </div>
@@ -26,7 +26,7 @@
             $("#lblPageTitle").html('@String.Format(T("Products.Tags.ProductsTaggedWith").Text, Model.TagName)');
         });
 </script>
-<div class="features_items">  
+<div class="features_items">
     <div class="custom-page-box-border-less-div">
         <div class="row">
             <div class="col-md-12">
@@ -126,7 +126,7 @@
             <div class="pagination">
                 @Html.Pager(Model.PagingFilteringContext).QueryParam("pagenumber")
             </div>
-        </div> 
+        </div>
     </div>
 </div>
 
