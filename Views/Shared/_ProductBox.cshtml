@@ -49,23 +49,24 @@
             <div class="item-box-hover">
                 <div class="box-inner">
                     <div class="actions">
-                        @if (!Model.ProductPrice.DisableBuyButton)
-                        {
-                            <div class="add_cart">
-                                <button class="button btn-cart" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
 
-                            </div>
-                        }
-                        <div class="product-detail-bnt">
-                            <a href="@Url.RouteUrl("Product", new {
+                            @if (!Model.ProductPrice.DisableBuyButton)
+                            {
+                                <div class="add_cart">
+                                    <button class="button btn-cart" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
+
+                                </div>
+                            }
+                            <div class="product-detail-bnt">
+                                <a href="@Url.RouteUrl("Product", new {
                                                                                                       SeName = Model.SeName
                                                                                                   })" class="button detail-bnt"><span>Go to detail</span></a>
-                        </div>
-                        <span class="add-to-links">
-                            @*<a href="wishlist.html" class="link-wishlist" title="Add to Wishlist"><span>Add to Wishlist</span></a>*@
-                            <a href="javascript:void(0);" class="link-compare add_to_compare" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;" title="@T("Products.Compare.AddToCompareList")"><span>@T("Products.Compare.AddToCompareList")</span></a>
-                        </span>
-                    </div>
+                            </div>
+                            <span class="add-to-links">
+                                @*<a href="wishlist.html" class="link-wishlist" title="Add to Wishlist"><span>Add to Wishlist</span></a>*@
+                                <a href="javascript:void(0);" class="link-compare add_to_compare" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;" title="@T("Products.Compare.AddToCompareList")"><span>@T("Products.Compare.AddToCompareList")</span></a>
+                            </span>
+</div>
                 </div>
             </div>
         </div>
@@ -127,7 +128,9 @@
                                                                 </div>
                                                             }
                                                             <div class="item-price">
-                                                                <div class="price-box">
+
+                                                             <a href="/contact-us?name=@prodName" class="btn-reserve">Reserve</a>
+                                                                <div class="price-box test">
                                                                     @if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice) || Model.ProductPrice.DisplayTaxShippingInfo)
                                                                     {
                                                                         if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
@@ -140,7 +143,22 @@
                                                                     {
                                                                         <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
                                                                     }
+
                                                                 </div>
+
+                                                                @{
+                                                                    var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+                                                                    var thisProduct = _productService.GetProductById(Model.Id);
+                                                                    var isRental = thisProduct.IsRental;
+                                                                    var prodName = thisProduct.Name;
+
+                                                                    if (isRental)
+                                                                    {
+                                                                        <a href="/contact-us?name=@prodName" class="btn-reserve">Reserve</a>
+                                                                    }
+                                                                }
+
+
                                                             </div>
                                                         </div>
                                                     </div>

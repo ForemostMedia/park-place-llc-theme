@@ -57,10 +57,10 @@
                     <div class="product-essential">
                         @using (Html.BeginRouteForm("Product", new { SeName = Model.SeName }, FormMethod.Post, new { id = "product-details-form" }))
                         {
-                            <div class="product-img-box col-sm-5 col-xs-12 bounceInRight animated">
+                            <div class="product-img-box col-sm-4 col-xs-12 bounceInRight animated">
                                 @Html.Partial("_ProductDetailsPictures", Model)
                             </div>
-                            <div class="product-shop col-sm-7 col-xs-12 bounceInUp animated"> 
+                            <div class="product-shop col-sm-8 col-xs-12 bounceInUp animated">
                                 @if (!String.IsNullOrEmpty(Model.ShortDescription))
                                 {
                                     <div class="product-name">
@@ -93,7 +93,7 @@
                                 @{
                                 var dataDictAttributes = new ViewDataDictionary();
                                 dataDictAttributes.TemplateInfo.HtmlFieldPrefix = string.Format("attributes_{0}", Model.Id);
-                                    @Html.Partial("_ProductAttributes", Model.ProductAttributes, dataDictAttributes)                  
+                                    @Html.Partial("_ProductAttributes", Model.ProductAttributes, dataDictAttributes)
                                 }
                                 <!--gift card-->
                                 @{
@@ -114,8 +114,8 @@
                                     @Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice)
                                     @Html.Partial("_ProductTierPrices", Model.TierPrices)
                                 var dataDictAddToCart = new ViewDataDictionary { { "CompareProductsEnabled", Model.CompareProductsEnabled }, { "EmailAFriendEnabled", Model.EmailAFriendEnabled } };
-                                dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id); 
-                                    @Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart) 
+                                dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
+                                    @Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart)
                                     @Html.Partial("_ShareButton", Model)
                                 }
                             </div>

@@ -12,23 +12,23 @@
     var customer = _workContext.CurrentCustomer;
     var IsAuthenticated = customer.IsRegistered();
 }
-@Html.Partial("_Notifications") 
+@Html.Partial("_Notifications")
 <header>
     <div class="header-container">
         <div class="container">
             <div class="row">
-                <div class="col-sm-3 col-xs-12">
+                <div class="col-md-3 col-sm-12">
                     <!-- Header Logo -->
                     <div class="logo">
                         <a title="Logo" href="@Url.RouteUrl("HomePage")"><img alt="Logo" src="@Url.Content("~/Themes/Series03/Content/css/images/park-place-llc-logo.png")"></a>
                     </div>
                     <!-- End Header Logo -->
                 </div>
-                <div class="col-lg-9 col-xs-12 right_menu">
-                    <div class="toplinks">  
-                        <div class="links"> 
+                <div class="col-md-9 col-sm-12 right_menu">
+                    <div class="toplinks">
+                        <div class="links">
                             <div class="phone"><a href="tel:+6083141624"><i class="icon-phone"></i><span>608-314-1624</span></a></div>
-                            @Html.Action("AdminHeaderLinks", "Common") 
+                            @Html.Action("AdminHeaderLinks", "Common")
                             @if (IsAuthenticated)
                             {
                                 <div><a title="@T("Account.Myaccount")" href="@Url.RouteUrl("CustomerInfo")"><i class="icon-user"></i><span class="hidden-xs">&nbsp;@T("Account.Myaccount")</span></a></div>
@@ -38,18 +38,18 @@
                             {
                                 <div><a title="@T("Account.Register")" href="@Url.RouteUrl("Register")"><i class="icon-cog"></i><span class="hidden-xs">&nbsp;@T("Account.Register")</span></a></div>
                                 <div><a title="@T("Account.Login")" href="@Url.RouteUrl("Login")"><i class="icon-signin"></i><span class="hidden-xs">&nbsp;@T("Account.Login")</span></a></div>
-                            } 
-                      
+                            }
+
                             @Html.Action("LanguageSelector", "Common")
                             @Html.Action("CurrencySelector", "Common")
-                            @Html.Action("TaxTypeSelector", "Common") 
-                        </div> 
-                    </div> 
+                            @Html.Action("TaxTypeSelector", "Common")
+                        </div>
+                    </div>
                     <!-- Search-col -->
                     <div class="search-box pull-right">
                         @Html.Action("SearchBox", "Catalog")
                     </div>
-                    <!-- End Search-col --> 
+                    <!-- End Search-col -->
                 </div>
             </div>
         </div>

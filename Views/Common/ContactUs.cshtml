@@ -2,9 +2,30 @@
 @using Nop.Web.Models.Common;
 @{
     Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+    var prodID = 0;
 
+    <script type="text/javascript">
+
+        var vars = [], hash;
+        var q = document.URL.split('?')[1];
+            if(q != undefined){
+                q = q.split('&');
+
+            for(var i = 0; i < q.length; i++){
+                hash = q[i].split('=');
+
+            vars.push(hash[1]);
+            vars[hash[0]] = hash[1];
+            prodID = vars[name];
+        }
+    }
+
+    </script>
     //title
     Html.AddTitleParts(T("PageTitle.ContactUs").Text);
+    var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+    var thisProduct = _productService.GetProductById(prodID);
+    var prodName = thisProduct.Name;
 }
 <div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display:none;">
     <div class="container">
@@ -47,22 +68,32 @@
                             <div class="inputs-left">
 
                                 <div class="form-group row">
-                                    @Html.LabelFor(model => model.FullName, new { @class = "col-md-3 control-label" }, ":")
+                                    @Html.LabelFor(model => model.FirstName, new { @class = "col-md-3 control-label" }, ":")
                                     <div class="col-md-9">
-                                        @Html.TextBoxFor(model => model.FullName, new { @class = "form-control", placeholder = T("ContactUs.FullName.Hint") })
+                                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", placeholder = T("ContactUs.FirstName.Hint") })
                                     </div>
                                     <div class="col-md-offset-3 col-md-9">
-                                        @Html.ValidationMessageFor(model => model.FullName)
+                                        @Html.ValidationMessageFor(model => model.FirstName)
                                     </div>
                                 </div>
 
                                 <div class="form-group row">
-                                    @Html.LabelFor(model => model.FullName, new { @class = "col-md-3 control-label" }, ":")
+                                    @Html.LabelFor(model => model.LastName, new { @class = "col-md-3 control-label" }, ":")
                                     <div class="col-md-9">
-                                        @Html.TextBoxFor(model => model.FullName, new { @class = "form-control", placeholder = T("ContactUs.FullName.Hint") })
+                                        @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", placeholder = T("ContactUs.LastName.Hint") })
                                     </div>
                                     <div class="col-md-offset-3 col-md-9">
-                                        @Html.ValidationMessageFor(model => model.FullName)
+                                        @Html.ValidationMessageFor(model => model.LastName)
+                                    </div>
+                                </div>
+
+                                 <div class="form-group row">
+                                    @Html.LabelFor(model => model.Phone, new { @class = "col-md-3 control-label" }, ":")
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", placeholder = T("ContactUs.Phone.Hint") })
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        @Html.ValidationMessageFor(model => model.Phone)
                                     </div>
                                 </div>
 
@@ -75,6 +106,38 @@
                                         @Html.ValidationMessageFor(model => model.Email)
                                     </div>
                                 </div>
+
+                                <div class="form-group row">
+                                    @Html.LabelFor(model => model.StorageUnit, new { @class = "col-md-3 control-label" }, ":")
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.StorageUnit, new { @class = "form-control", placeholder = T("ContactUs.StorageUnit.Hint") })
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        @Html.ValidationMessageFor(model => model.StorageUnit)
+                                    </div>
+                                </div>
+
+
+                                 <div class="form-group row">
+                                    @Html.LabelFor(model => model.Location, new { @class = "col-md-3 control-label" }, ":")
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.Location, new { @class = "form-control", placeholder = T("ContactUs.Location.Hint") })
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        @Html.ValidationMessageFor(model => model.Location)
+                                    </div>
+                                </div>
+
+                                 <div class="form-group row">
+                                    @Html.LabelFor(model => model.DateNeeded, new { @class = "col-md-3 control-label" }, ":")
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.DateNeeded, new { @class = "form-control", placeholder = T("ContactUs.DateNeeded.Hint") })
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        @Html.ValidationMessageFor(model => model.DateNeeded)
+                                    </div>
+                                </div>
+
 
 
                                 @if (Model.DisplayCaptcha)

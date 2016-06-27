@@ -40,7 +40,7 @@
         addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity, });
     }
     var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
-} 
+}
 <div class="item-inner">
         <div class="item-img">
             <div class="item-img-info">
@@ -142,6 +142,17 @@
                                                                     }
                                                                 </div>
                                                             </div>
+                                                            @{
+                                                                var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+                                                                var thisProduct = _productService.GetProductById(Model.Id);
+                                                                var isRental = thisProduct.IsRental;
+                                                                var prodName = thisProduct.Id;
+
+                                                                if (isRental)
+                                                                {
+                                                                    <a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a>
+                                                                }
+                                                            }
                                                         </div>
             </div>
         </div>
