@@ -2,30 +2,19 @@
 @using Nop.Web.Models.Common;
 @{
     Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
-    var prodID = 0;
-
-    <script type="text/javascript">
-
-        var vars = [], hash;
-        var q = document.URL.split('?')[1];
-            if(q != undefined){
-                q = q.split('&');
-
-            for(var i = 0; i < q.length; i++){
-                hash = q[i].split('=');
-
-            vars.push(hash[1]);
-            vars[hash[0]] = hash[1];
-            prodID = vars[name];
-        }
+    int prodID = Request.Params["Name"].AsInt();
+    var prodName = "";
+    if (prodID == 2000){
+     prodName = "Outdoor Storage";
     }
-
-    </script>
+    else if (prodID > 0)
+    {
+        var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+        var thisProduct = _productService.GetProductById(prodID);
+        prodName = thisProduct.Name;
+    }
     //title
     Html.AddTitleParts(T("PageTitle.ContactUs").Text);
-    var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
-    var thisProduct = _productService.GetProductById(prodID);
-    var prodName = thisProduct.Name;
 }
 <div class="breadcrumbs bounceInUp animated" id="dvBreadcrumbsSource" style="display:none;">
     <div class="container">
@@ -49,7 +38,7 @@
 
 <div class="features_items">
     <div class="row">
-        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-7">
             <div class="custom-page-box-div" style="margin-left: 0px; margin-right: 0px;">
                 @if (Model.SuccessfullySent)
             {
@@ -110,13 +99,20 @@
                                 <div class="form-group row">
                                     @Html.LabelFor(model => model.StorageUnit, new { @class = "col-md-3 control-label" }, ":")
                                     <div class="col-md-9">
-                                        @Html.TextBoxFor(model => model.StorageUnit, new { @class = "form-control", placeholder = T("ContactUs.StorageUnit.Hint") })
+
+                                        @if (prodID != null)
+                                        {
+                                            @Html.TextBoxFor(model => model.StorageUnit, new { @class = "form-control", placeholder = T("ContactUs.StorageUnit.Hint"), Value = prodName })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.StorageUnit, new { @class = "form-control", placeholder = T("ContactUs.StorageUnit.Hint") })
+                                        }
                                     </div>
                                     <div class="col-md-offset-3 col-md-9">
                                         @Html.ValidationMessageFor(model => model.StorageUnit)
                                     </div>
                                 </div>
-
 
                                  <div class="form-group row">
                                     @Html.LabelFor(model => model.Location, new { @class = "col-md-3 control-label" }, ":")
@@ -169,12 +165,16 @@
                 }
             </div>
         </div>
-        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-5">
             @Html.Action("TopicBlock", "Topic", new { systemName = "ContactUs" })
         </div>
     </div>
 </div>
 
+
+<script>
+    $("#StorageUnit").val("@prodName");
+</script>
 
 
 

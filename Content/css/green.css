@@ -12849,7 +12849,24 @@ span.op-number {
 	filter: none;
 	overflow: hidden;
 	padding: 10px 18px;
+	text-decorarion: none;
 }
+
+.btn-reserve:active {
+	color: white;
+	text-decorarion: none;
+}
+
+.btn-reserve:focus {
+	color: white;
+	text-decorarion: none;
+}
+
+a:focus, a:hover {
+
+	 text-decoration: none;
+}
+
 
 .name {
 	padding-top: 0;
