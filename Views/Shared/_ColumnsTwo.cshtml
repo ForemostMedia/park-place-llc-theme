@@ -49,11 +49,12 @@
             else
             {
                 @Html.Widget("left_side_column_before")
-                @Html.Action("CategoryNavigation", "Catalog", new { currentCategoryId = currentCategoryId, currentProductId = currentProductId })
+             <!--   @Html.Action("CategoryNavigation", "Catalog", new { currentCategoryId = currentCategoryId, currentProductId = currentProductId }) -->
                 if (IsSectionDefined("categoryleft"))
                 {
                     @RenderSection("categoryleft")
                 }
+                @Html.Action("CategoryNavigation", "Catalog", new { currentProductId = currentProductId, currentCategoryId = currentCategoryId })
                 @Html.Widget("left_side_column_after_category_navigation")
                 @Html.Action("ManufacturerNavigation", "Catalog", new { currentManufacturerId = currentManufacturerId })
                 @Html.Action("VendorNavigation", "Catalog")

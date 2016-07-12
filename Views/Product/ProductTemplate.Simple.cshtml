@@ -113,6 +113,19 @@
                                 dataDictPrice.TemplateInfo.HtmlFieldPrefix = string.Format("price_{0}", Model.Id);
                                     @Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice)
                                     @Html.Partial("_ProductTierPrices", Model.TierPrices)
+                                    
+                                        var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+                                        var thisProduct = _productService.GetProductById(Model.Id);
+                                        var isRental = thisProduct.IsRental;
+                                        var prodName = thisProduct.Name;
+
+                                        if (isRental)
+                                        {
+                                            <a href="/contactus?name=@Model.Id" class="btn-reserve">Reserve</a>
+                                        }
+                                     <div class="custom-page-box-border-less-div">
+                                            @Html.Partial("_ProductSpecifications", Model.ProductSpecifications)
+                                    </div>
                                 var dataDictAddToCart = new ViewDataDictionary { { "CompareProductsEnabled", Model.CompareProductsEnabled }, { "EmailAFriendEnabled", Model.EmailAFriendEnabled } };
                                 dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
                                     @Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart)
@@ -128,15 +141,17 @@
                                 {
                                     <li class="active"><a href="#description" data-toggle="tab">Description</a></li>
                                 }
-                                @if (!String.IsNullOrEmpty(@Html.Partial("_ProductSpecifications", Model.ProductSpecifications).ToString()))
+                           <!--     @if (!String.IsNullOrEmpty(@Html.Partial("_ProductSpecifications", Model.ProductSpecifications).ToString()))
                                 {
                                     <li><a href="#specification" data-toggle="tab">Specifications</a></li>
-                                }
+                                } -->
                                 @if (!String.IsNullOrEmpty(@Html.Partial("_ProductTags", Model.ProductTags).ToString()))
                                 {
                                     <li><a href="#tags" data-toggle="tab">Products Tags</a></li>
                                 }
                             </ul>
+
+
                             <div id="productTabContent" class="tab-content">
                                 @if (!String.IsNullOrEmpty(Model.FullDescription))
                                 {
@@ -147,14 +162,14 @@
                                     </div>
 
                                 }
-                                @if (!String.IsNullOrEmpty(@Html.Partial("_ProductSpecifications", Model.ProductSpecifications).ToString()))
+                           <!--     @if (!String.IsNullOrEmpty(@Html.Partial("_ProductSpecifications", Model.ProductSpecifications).ToString()))
                                 {
                                     <div class="full-description fade tab-pane" id="specification">
                                         <div class="custom-page-box-border-less-div">
                                             @Html.Partial("_ProductSpecifications", Model.ProductSpecifications)
                                         </div>
                                     </div>
-                                }
+                                } -->
                                 @if (!String.IsNullOrEmpty(@Html.Partial("_ProductTags", Model.ProductTags).ToString()))
                                 {
                                     <div class="full-description fade tab-pane" id="tags">
@@ -164,6 +179,8 @@
                                     </div>
                                 }
                             </div>
+
+
                         </div>
                     </div>
                     @Html.Action("ProductsAlsoPurchased", "Product", new { productId = Model.Id })
