@@ -120,6 +120,7 @@
                                     </li>
                                 }
                                 <li class="level0 nav-8 level-top"><a class="level-top" href="/storage-units"><span>@T("storage.storeunits")</span></a> </li>
+    <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
                                 <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
 
                                 if (Model.BlogEnabled)
@@ -131,16 +132,10 @@
                                     <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
                                 }
                             }
-                              <li class="level0 nav-8 level-top"><a class="level-top" href="/about-us"><span>@T("about.us")</span></a></li>
-                           <li class="level0 nav-8 parent drop-menu"><a href="/contactus" class=""><span>Contact us</span></a><ul class="level1">
-                                  <li class="level1 nav-8">
-                                      <a href="/locations">
-                                          <span>
-                                              Locations
-                                          </span>
-                                      </a>
-                                  </li>
-                          </ul></li>
+                             
+                            <li class="level0 nav-8 level-top">
+                                <a href="/contactus" class=""><span>Contact us</span></a><ul class="level1"></ul>
+                            </li>
 
                             @Html.Widget("header_menu_after")
                         </ul>
@@ -199,12 +194,7 @@
                     }
                 }
                 <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
-                <li class="level0 nav-8 level-top parent drop-menu"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
-
-                        <li class="level0 nav-8 level-top">
-                            <a class="" href="/locations"><span>@T("Locations")</span></a>
-                        </li>
-
+                <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
             </ul>
 
 
