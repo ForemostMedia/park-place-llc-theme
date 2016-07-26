@@ -1,0 +1,139 @@
+﻿@model ProductOverviewModel
+@using Nop.Core
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Tax
+@using Nop.Core.Infrastructure
+@using Nop.Web.Extensions
+@using Nop.Web.Models.Catalog;
+@using System.Globalization;
+@helper Text_Truncate(string input, int length)
+{
+if (input.Length <= length)
+{
+        @Html.Raw(@input)
+}
+else
+{
+        @Html.Raw(@input.Substring(0, length))<text>...</text>
+}
+
+
+}
+@helper cart_icon()
+{
+    @Html.Raw("")<i class="fa fa-shopping-cart"></i>
+
+
+}
+
+@{
+    //prepare "Add to cart" AJAX link
+    string addtocartlink = "";
+    var shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart;
+    var quantity = 1;
+    if (Model.ProductPrice.ForceRedirectionAfterAddingToCart)
+    {
+        addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity, forceredirection = Model.ProductPrice.ForceRedirectionAfterAddingToCart });
+    }
+    else
+    {
+        addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity, });
+    }
+    var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
+}
+<div class="product-image">
+    <a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })" title="@Model.Name">
+        <img alt="@Model.DefaultPictureModel.AlternateText" src="@Model.DefaultPictureModel.ImageUrl" title="@Model.DefaultPictureModel.Title" class="small-image">
+    </a>
+</div>
+<div class="product-shop" data-productid="@Model.Id">
+    <h2 class="product-name">
+        <a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })" title="@Model.Name">@Text_Truncate(Model.Name, 30)</a>
+    </h2>
+    @if (Model.ReviewOverviewModel.AllowCustomerReviews)
+    {
+        <div class="ratings">
+            <div class="rating-box">
+                @{
+                    double ratingNumber = 0;
+                    int fullStar = 0;
+                    double fractionNumber = 0;
+                    int fractionStar = 0;
+                    int emptyStar = 0;
+                    int percentage = 0;
+                    if (Model.ReviewOverviewModel.TotalReviews != 0)
+                    {
+                        ratingNumber = ((Model.ReviewOverviewModel.RatingSum * 100.0) / Model.ReviewOverviewModel.TotalReviews) / 100.0;
+                    }
+                    fullStar = (int)ratingNumber;
+                    fractionNumber = ratingNumber - fullStar;
+
+                    if (fractionNumber > 0.75)
+                    {
+                        fullStar++;
+                    }
+                    else if (fractionNumber > 0.25 && fractionStar < 0.75)
+                    {
+                        fractionStar++;
+                    }
+                    else if (fractionNumber > 0 && fractionNumber < 0.25)
+                    {
+                        emptyStar++;
+                    }
+                    emptyStar += (5 - fullStar - fractionStar);
+                    percentage = (20 * fullStar) + (10 * fractionStar);
+                }
+                <div style="width: @percentage%" class="rating"></div>
+            </div>
+            @if (Model.ReviewOverviewModel.TotalReviews > 0)
+            {
+                int ratingPercent = 0;
+                if (Model.ReviewOverviewModel.TotalReviews != 0)
+                {
+                    ratingPercent = ((Model.ReviewOverviewModel.RatingSum * 100) / Model.ReviewOverviewModel.TotalReviews) / 5;
+                }
+                <p class="rating-links">
+                    <a href="@Url.RouteUrl("ProductReviews", new { productId = Model.ReviewOverviewModel.ProductId })">
+                        @Model.ReviewOverviewModel.TotalReviews
+                        @T("Reviews.Overview.Reviews")
+                    </a><span class="separator">|</span> <a href="@Url.RouteUrl("ProductReviews", new { productId = Model.ReviewOverviewModel.ProductId })">@T("Reviews.Overview.AddNew")</a>
+                </p>
+                @*hidden microdata info*@
+            decimal ratingValue = ratingPercent / (decimal)20;
+            <span itemprop="ratingValue" style="display: none;">@ratingValue.ToString("0.0", new CultureInfo("en-US"))</span>
+            <span itemprop="reviewCount" style="display: none;">@Model.ReviewOverviewModel.TotalReviews</span>
+            }
+            else
+            {
+                <p class="rating-links"> <a href="@Url.RouteUrl("ProductReviews", new { productId = Model.ReviewOverviewModel.ProductId })">@T("Reviews.Overview.First")</a></p>
+            }
+        </div>
+    }
+    <div class="desc std">
+        @if (!String.IsNullOrEmpty(Model.ShortDescription))
+            {
+            <p class="description">@Text_Truncate(Model.ShortDescription, 200)</p>
+        }
+    </div>
+    <div class="price-box">
+        @if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice) || Model.ProductPrice.DisplayTaxShippingInfo)
+            {
+                if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+                {
+                <p class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span></p>
+            }
+            <p class="special-price"><span class="price">@Model.ProductPrice.Price</span></p>
+        }
+        else
+        {
+            <p class="special-price"><span class="price">@Model.ProductPrice.Price</span></p>
+        }
+    </div>
+    <div class="actions">
+        <button class="button btn-cart" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
+        <span class="add-to-links">
+            @*<button type="button" id="add-to-wishlist-button-@Model.Id" class="button btnwishlist link-wishlist" data-productid="@Model.Id" onclick="AjaxCart.addproducttocart_details('@Url.RouteUrl("AddProductToCart-Details", new { productId = Model.Id, shoppingCartTypeId = (int)ShoppingCartType.Wishlist })', '#product-details-form');return false;"><i class="icon-heart"></i><span>@T("ShoppingCart.AddToWishlist")</span></button>*@
+            <a title="@T("Products.Compare.AddToCompareList")" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;" class="button link-compare" href="#"><span>@T("Products.Compare.AddToCompareList")</span></a>
+        </span>
+    </div>
+</div> 
