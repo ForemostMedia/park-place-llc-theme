@@ -87,9 +87,7 @@
                     <div class="nav-inner col-lg-12">
                         <ul id="nav" class="hidden-xs">
                             @Html.Widget("header_menu_before")
-                            <li class="level0 parent drop-menu active">
-                                <a href="@Url.RouteUrl("HomePage")"><span>@T("Home")</span></a>
-                            </li>
+
                             @if (Model.Categories.Count > 0)
                             {
                                 foreach (var category in Model.Categories)
@@ -98,9 +96,10 @@
                                 }
                                  <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
                                  <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
+    <li class="level0 nav-8 level-top"><a class="" href="/commercial-properties"><span>@T("Commercial Properties")</span></a></li>
 
-                                                                if (Model.BlogEnabled)
-                                                                {
+                                if (Model.BlogEnabled)
+                                {
                                                                     <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Blog")"><span>@T("Blog")</span></a></li>
                                                                 }
                                                                 if (Model.ForumEnabled)
@@ -162,9 +161,7 @@
             </div>*@
             <ul>
                 <li> </li>
-                <li>
-                    <div class="home"><a href="@Url.RouteUrl("HomePage")"><i class="icon-home"></i>@T("Home")</a> </div>
-                </li>
+
                 @if (Model.Categories.Count > 0)
                 {
                     foreach (var category in Model.Categories)
@@ -195,6 +192,7 @@
                 }
                 <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
                 <li class="level0 nav-8 level-top"><a class="level-top" href="/pay-online"><span>@T("pay.online")</span></a></li>
+                <li class="level0 nav-8 level-top"><a class="" href="/commercial-properties"><span>@T("Commercial Properties")</span></a></li>
                 <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("ContactUS")"><span>@T("ContactUS")</span></a></li>
             </ul>
 
