@@ -64,14 +64,8 @@
                 </li>
                     
             }
-            @if ((bool)ViewData["CompareProductsEnabled"])
-            {
-            <li><span class="separator">|</span><button type="button" class="link-compare" onclick="AjaxCart.addproducttocomparelist('@Url.RouteUrl("AddProductToCompare", new { productId = Model.ProductId })');return false;"><span>@T("Products.Compare.AddToCompareList")</span></button></li>
-            }
-            @if ((bool)ViewData["EmailAFriendEnabled"])
-            {
-            <li><span class="separator">|</span><button type="button" class="link-email-friend" onclick="setLocation('@Url.RouteUrl("ProductEmailAFriend", new { productId = Model.ProductId })')"><span>@T("Products.EmailAFriend")</span></button></li>
-            }
+           
+            
         </ul>
     </div>
 </div>

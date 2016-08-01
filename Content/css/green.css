@@ -1876,6 +1876,17 @@ ul.level1 {
 .products-grid-home .item .item-inner {
 	position: relative;
 }
+.products-grid .fullwidth {
+	border-bottom: 1px solid #ccc;
+  margin-bottom: 0;
+  padding: 20px 0px 10px;
+}
+
+.products-grid .fullwidth:first-child {
+	border-top: 1px solid #ccc;
+  padding: 20px 0px 10px;
+}
+
 .products-grid-home .item .item-inner .item-img {
 	position: relative;
 }
@@ -7768,6 +7779,9 @@ button.button.submit:before {
 	/* products page */
 .category-products ul.products-grid li.item {
 	text-align: center;
+}
+.category-products ul.products-grid li.item.fullwidth {
+    width:100%;
 }
 .category-products ul.products-grid li.item.last {
 	text-align: center;
