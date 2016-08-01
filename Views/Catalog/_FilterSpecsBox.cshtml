@@ -24,6 +24,25 @@
     </div>*@
 @if (Model.Enabled)
 {
+      if (Model.AlreadyFilteredItems.Count > 0)
+    {
+        <div class="side-nav-categories">
+            <div class="block-title">@T("Filtering.SpecificationFilter.CurrentlyFilteredBy")</div>
+            <div class="box-content box-category">
+                <ul>
+                    @foreach (var item in Model.AlreadyFilteredItems)
+                    {
+
+                        <li><a href="@item.FilterUrl">@(item.SpecificationAttributeName): @item.SpecificationAttributeOptionName<i class="icon-check pull-right"></i></a></li>
+
+                    }
+                    <li class="last">
+                        <a href="@Model.RemoveFilterUrl">@T("Filtering.SpecificationFilter.Remove")<i class="icon-remove pull-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    }
     if (Model.NotFilteredItems.Count > 0)
     {
         <div class="side-nav-categories">
@@ -51,25 +70,6 @@
                         </li>
                     </ul>
                 }
-            </div>
-        </div>
-    }
-    if (Model.AlreadyFilteredItems.Count > 0)
-    {
-        <div class="side-nav-categories">
-            <div class="block-title">@T("Filtering.SpecificationFilter.CurrentlyFilteredBy")</div>
-            <div class="box-content box-category">
-                <ul>
-                    @foreach (var item in Model.AlreadyFilteredItems)
-                    {
-
-                        <li><a href="@item.FilterUrl">@(item.SpecificationAttributeName): @item.SpecificationAttributeOptionName<i class="icon-check pull-right"></i></a></li>
-
-                    }
-                    <li class="last">
-                        <a href="@Model.RemoveFilterUrl">@T("Filtering.SpecificationFilter.Remove")<i class="icon-remove pull-right"></i></a>
-                    </li>
-                </ul>
             </div>
         </div>
     }

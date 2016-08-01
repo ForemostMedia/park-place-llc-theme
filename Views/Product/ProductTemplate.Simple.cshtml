@@ -117,20 +117,31 @@
                                         var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
                                         var thisProduct = _productService.GetProductById(Model.Id);
                                         var isRental = thisProduct.IsRental;
-                                        var prodName = thisProduct.Name;
+                                        var prodName = thisProduct.Id;
 
-                                        if (isRental)
-                                        {
-                                            <a href="/contactus?name=@Model.Id" class="btn-reserve">Reserve</a>
-                                        }
-                                     <div class="custom-page-box-border-less-div">
-                                            @Html.Partial("_ProductSpecifications", Model.ProductSpecifications)
-                                    </div>
-                                var dataDictAddToCart = new ViewDataDictionary { { "CompareProductsEnabled", Model.CompareProductsEnabled }, { "EmailAFriendEnabled", Model.EmailAFriendEnabled } };
-                                dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
-                                    @Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart)
-                                    @Html.Partial("_ShareButton", Model)
-                                }
+                                         if (isRental && thisProduct.StockQuantity > 0)
+                                            {
+                                                <a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a>
+                                            } 
+                                            else if  (!isRental && thisProduct.StockQuantity > 0)
+                                            {
+                                                    var dataDictAddToCart = new ViewDataDictionary { { "CompareProductsEnabled", Model.CompareProductsEnabled }, { "EmailAFriendEnabled", Model.EmailAFriendEnabled } };
+                                                dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
+                                                   @Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart)
+                                                
+                                            } 
+                                            else
+                                            {
+                                                <a class="btn-reserve">Not Available</a>
+                                            }
+                                                <div class="custom-page-box-border-less-div">
+                                                        @Html.Partial("_ProductSpecifications", Model.ProductSpecifications)
+                                                </div>
+                                                
+                                                
+                                               
+                                                @Html.Partial("_ShareButton", Model)
+                                            }
                             </div>
                         }
                     </div>

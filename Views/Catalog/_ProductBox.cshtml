@@ -148,9 +148,20 @@
                                                                 var isRental = thisProduct.IsRental;
                                                                 var prodName = thisProduct.Id;
 
-                                                                if (isRental)
+                                                                if (isRental && thisProduct.StockQuantity > 0)
                                                                 {
                                                                     <a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a>
+                                                                } 
+                                                                else if  (!isRental && thisProduct.StockQuantity > 0)
+                                                                {
+                                                                 
+                                                                        <button class="btn-reserve" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
+                                                                 
+                                                                } 
+                                                                else
+                                                                {
+                                                                 
+                                                                    <a class="btn-reserve" title="Not Available">Not Available</a>
                                                                 }
                                                             }
                                                         </div>
