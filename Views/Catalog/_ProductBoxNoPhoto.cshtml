@@ -123,7 +123,10 @@
 
                         if (isRental)
                         {
-                            <div class="action-button col-xs-6 col-sm-6"><a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a></div>
+                            <div class="action-button col-xs-6 col-sm-6"><a class="btn-reserve" href="@Url.RouteUrl("Product", new
+                                                              {
+                                                                  SeName = Model.SeName
+                                                              })" title="@Model.Name">More Info</a></div>
                         }
                     }
                 </div>
