@@ -7386,6 +7386,16 @@ a.button.detail-bnt span {
 .tab-content > .active {
 	margin-top: 15px;
 }
+
+.tab-content .tab-pane ul {
+    list-style-type: disc;
+    margin-bottom: 15px;
+    padding: 0px 10px 10px 20px;
+}
+
+.tab-content .well h5 {
+    font-size: 16px;
+}
 .form-add-tags input.input-text {
 	border: 1px solid #ddd;
 	margin-top: 0;
