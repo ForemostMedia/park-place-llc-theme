@@ -115,17 +115,11 @@
                             }
                         </div>
                     </div>
-                    @{
-                        var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
-                        var thisProduct = _productService.GetProductById(Model.Id);
-                        var isRental = thisProduct.IsRental;
-                        var prodName = thisProduct.Id;
+                    <a  class="btn-reserve" href="@Url.RouteUrl("Product", new
+                                                              {
+                                                                  SeName = Model.SeName
+                                                              })" title="@Model.Name">View Details</a>
 
-                        if (isRental)
-                        {
-                            <div class="action-button col-xs-6 col-sm-6"><a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a></div>
-                        }
-                    }
                 </div>
 
             </div>

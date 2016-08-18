@@ -1,0 +1,80 @@
+@model CatalogPagingFilteringModel.SpecificationFilterModel
+@using Nop.Web.Models.Catalog;
+@{
+    var notFilteredItemsGroups = Model.NotFilteredItems.GroupBy(x => x.SpecificationAttributeName);
+}
+@*<div class="side-nav-categories">
+        <div class="block-title">@T("Filtering.SpecificationFilter")</div>
+        <div class="box-content box-category">
+            <ul>
+                <li>
+                    <a class="active" href="grid.html">Women</a> <span class="subDropdown minus"></span>
+                    <ul class="level0_415" style="display:block">
+                        <li>
+                            <a href="grid.html"> Tops </a>
+                        </li>
+                        <li>
+                            <a href="grid.html"> Bags </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="last"> <a href="grid.html">Fashion</a> </li>
+            </ul>
+        </div>
+    </div>*@
+@if (Model.Enabled)
+{
+      if (Model.AlreadyFilteredItems.Count > 0)
+    {
+        <div class="side-nav-categories">
+            <div class="block-title">@T("Filtering.SpecificationFilter.CurrentlyFilteredBy")</div>
+            <div class="box-content box-category">
+                <ul>
+                    @foreach (var item in Model.AlreadyFilteredItems)
+                    {
+
+                        <li><a href="@item.FilterUrl">@(item.SpecificationAttributeName): @item.SpecificationAttributeOptionName<i class="icon-check pull-right"></i></a></li>
+
+                    }
+                    <li class="last">
+                        <a href="@Model.RemoveFilterUrl">@T("Filtering.SpecificationFilter.Remove")<i class="icon-remove pull-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    }
+    if (Model.NotFilteredItems.Count > 0)
+    {
+        <div class="side-nav-categories">
+            <div class="block-title">@T("Filtering.SpecificationFilter")</div>
+            <div class="box-content box-category">
+                @{ int Count = notFilteredItemsGroups.Count();
+                   int CurrentIndex = 0; }
+                @foreach (var group in notFilteredItemsGroups)
+                {
+                    CurrentIndex += 1;
+                    var groupList = group.ToList();
+                    if(groupList[0].SpecificationAttributeName != "Location"){
+                        <ul>
+                        <li @if(CurrentIndex == Count) {<text>class="last"</text>} else {<text></text>}>
+                            <a class="active" href="javascript:void(0);">@groupList[0].SpecificationAttributeName</a> <span class="subDropdown minus"></span>
+                            <ul class="level0_415" style="display:block">
+                                @foreach (var spec in groupList)
+                                {
+                                    <li>
+                                        <a href="@spec.FilterUrl">
+                                            @spec.SpecificationAttributeOptionName
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    </ul>
+                    } 
+                    
+                }
+            </div>
+        </div>
+    }
+}
+

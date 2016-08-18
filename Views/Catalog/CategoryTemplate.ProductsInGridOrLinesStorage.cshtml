@@ -58,6 +58,8 @@
     });
 </script>
 
+
+
 <div class="features_items">
     <div class="custom-page-box-border-less-div" style="margin-top:10px;">
         @Html.Widget("categorydetails_top")
@@ -283,4 +285,21 @@
             });
         });
     });
+</script>
+
+<script>
+$(document).ready(function () {
+    AjaxInit()
+});
+
+$(document).ajaxComplete(function () {
+    AjaxInit()
+});
+
+function AjaxInit() {
+    $("#products-orderby option[value*='orderby=0']").remove();
+    $("#products-orderby option[value*='orderby=5']").remove();
+    $("#products-orderby option[value*='orderby=6']").remove();
+    $("#products-orderby option[value*='orderby=15']").remove();
+}
 </script>
