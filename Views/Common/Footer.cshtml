@@ -19,9 +19,7 @@
                             <h4>@T("Footer.Information")<a class="expander visible-xs" href="#TabBlock-1">+</a></h4>
                             <div class="tabBlock" id="TabBlock-1">
                                 <ul class="links">
-                                    <li class="first">
-                                        <a title="@T("ShippingReturns")" href="@Url.RouteUrl("Topic", new {SeName = Html.GetTopicSeName("shippinginfo") })">@T("ShippingReturns")</a>
-                                    </li>
+                                    
                                     @if (Model.SitemapEnabled)
                                     {
                                         <li><a title="@T("Sitemap")" href="@Url.RouteUrl("Sitemap")">@T("Sitemap")</a></li>
@@ -32,11 +30,8 @@
                                     <li>
                                         <a title="@T("ConditionsOfUse")" href="@Url.RouteUrl("Topic", new {SeName = Html.GetTopicSeName("conditionsofuse") })">@T("ConditionsOfUse")</a>
                                     </li>
-                                    <li>
-                                        <a title="@T("ContactUs")" href="@Url.RouteUrl("ContactUs")">@T("ContactUs")</a>
-                                    </li>
                                     <li class="last">
-                                        <a title="@T("AboutUs")" href="@Url.RouteUrl("Topic", new {SeName = Html.GetTopicSeName("aboutus") })">@T("AboutUs")</a>
+                                        <a title="@T("ContactUs")" href="@Url.RouteUrl("ContactUs")">@T("ContactUs")</a>
                                     </li>
                                 </ul>
                             </div>
@@ -152,8 +147,7 @@
                     <div class="col-sm-5 col-xs-12 coppyright">@T("Content.CopyrightNotice", DateTime.Now.Year.ToString(), Model.StoreName)</div>
                     <div class="col-sm-7 col-xs-12 company-links">
                         <ul class="links">
-                            <li>Powered by <a href="http://www.nopcommerce.com/">nopCommerce</a></li>
-                            <li class="last">Designed by <a href="http://foremostmedia.com/">Foremost Media</a></li>
+                            <li class="last">Hosted by <a href="http://foremostmedia.com/">Foremost Media</a></li>
                         </ul>
                     </div>
                     @Html.Action("StoreThemeSelector", "Common")

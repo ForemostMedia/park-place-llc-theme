@@ -361,7 +361,7 @@ h2, .h2 {
 	font-size: 20px;
 }
 a {
-	color: #333;
+	color: #931a24;
 }
 a:hover {
 	color: #931a24;
@@ -378,6 +378,12 @@ ul, ol {
 	margin: auto;
 	list-style: none;
 }
+
+#ph-topic ul, #ph-topic ul {
+    list-style-type: disc;
+    margin: 0 0 15px 20px;
+}
+
 :focus {
 	outline: none;
 }
