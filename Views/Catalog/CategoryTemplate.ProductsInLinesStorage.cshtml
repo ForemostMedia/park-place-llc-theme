@@ -27,7 +27,7 @@
             <div class="row">
                 <div class="col-xs-12">
                     <ul>
-                        <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span>» </span></li>
+                        <li class="home"> <a title="@T("Categories.Breadcrumb.Top")" href="@Url.RouteUrl("HomePage")">@T("Categories.Breadcrumb.Top")</a><span> > </span></li>
                         @foreach (var cat in Model.CategoryBreadcrumb)
                         {
                             var isLastCategory = cat.Id == Model.Id;
@@ -37,7 +37,7 @@
                             }
                             else
                             {
-                                <li class=""> <a title="@cat.Name" href="@Url.RouteUrl("Category", new { SeName = cat.SeName })">@cat.Name</a><span>» </span></li>
+                                <li class=""> <a title="@cat.Name" href="@Url.RouteUrl("Category", new { SeName = cat.SeName })">@cat.Name</a><span> > </span></li>
                             }
                         }
                     </ul>
@@ -52,6 +52,7 @@
         });
     </script>
 }
+
 <script>
     $(document).ready(function () {
         $("#lblPageTitle").html('@Model.Name');
@@ -262,4 +263,21 @@
             });
         });
     });
+</script>
+
+<script>
+$(document).ready(function () {
+    AjaxInit()
+});
+
+$(document).ajaxComplete(function () {
+    AjaxInit()
+});
+
+function AjaxInit() {
+    $("#products-orderby option[value*='orderby=0']").remove();
+    $("#products-orderby option[value*='orderby=5']").remove();
+    $("#products-orderby option[value*='orderby=6']").remove();
+    $("#products-orderby option[value*='orderby=15']").remove();
+}
 </script>

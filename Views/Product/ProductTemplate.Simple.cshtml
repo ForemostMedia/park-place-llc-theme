@@ -113,15 +113,23 @@
                                 dataDictPrice.TemplateInfo.HtmlFieldPrefix = string.Format("price_{0}", Model.Id);
                                     @Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice)
                                     @Html.Partial("_ProductTierPrices", Model.TierPrices)
-                                    
+
                                         var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
                                         var thisProduct = _productService.GetProductById(Model.Id);
                                         var isRental = thisProduct.IsRental;
                                         var prodName = thisProduct.Id;
+                                        var productSpecification =  thisProduct.ProductSpecificationAttributes;
+                                        var location = "";
+                                        foreach (var spec in productSpecification) {
+                                            if (spec.SpecificationAttributeOption.SpecificationAttributeId == 5 )
+                                            {
+                                                location = spec.SpecificationAttributeOption.Name;
+                                            }
+                                        }
 
                                          if (isRental && thisProduct.StockQuantity > 0)
                                             {
-                                                <a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a>
+                                                <a href="/contactus?name=@prodName&location=@location" class="btn-reserve">Reserve</a>
                                             } 
                                             else if  (!isRental && thisProduct.StockQuantity > 0)
                                             {
@@ -201,5 +209,10 @@
         </div>
     </div>
 </div>
+<script>
+
+
+
+</script>
 
 

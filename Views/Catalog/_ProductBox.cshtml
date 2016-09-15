@@ -132,13 +132,13 @@
                                                                     {
                                                                         if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
                                                                         {
-                                                                    <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span> </span>
+                                                                    <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span>/month</span>
                                                                         }
-                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
+                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span>/month</span>
                                                                     }
                                                                     else
                                                                     {
-                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
+                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span>/month</span>
                                                                     }
                                                                 </div>
                                                             </div>
@@ -147,20 +147,27 @@
                                                                 var thisProduct = _productService.GetProductById(Model.Id);
                                                                 var isRental = thisProduct.IsRental;
                                                                 var prodName = thisProduct.Id;
-
+                                                                var productSpecification =  thisProduct.ProductSpecificationAttributes;
+                                                                var location = "";
+                                                                foreach (var spec in productSpecification) {
+                                                                    if (spec.SpecificationAttributeOption.SpecificationAttributeId == 5 )
+                                                                    {
+                                                                        location = spec.SpecificationAttributeOption.Name;
+                                                                    }
+                                                                }
                                                                 if (isRental && thisProduct.StockQuantity > 0)
                                                                 {
-                                                                    <a href="/contactus?name=@prodName" class="btn-reserve">Reserve</a>
+                                                                    <a style="padding-left:34px; padding-right:34px;" href="/contactus?name=@prodName&location=@location" class="btn-reserve">Reserve</a>
                                                                 } 
                                                                 else if  (!isRental && thisProduct.StockQuantity > 0)
                                                                 {
-                                                                 
+                                                                    
                                                                         <button class="btn-reserve" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
-                                                                 
+                                                                    
                                                                 } 
                                                                 else
                                                                 {
-                                                                 
+                                                                    
                                                                     <a class="btn-reserve" title="Not Available">Not Available</a>
                                                                 }
                                                             }
