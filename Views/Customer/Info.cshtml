@@ -117,17 +117,21 @@
                         <div class="form-group row">
                             <label class="col-md-2">@T("Account.Fields.DateOfBirth"):</label>
                             <div class="col-md-6 datepicker-dropdowns">
-                                @Html.DatePickerDropDowns(Html.FieldNameFor(x => x.DateOfBirthDay),
-                                                          Html.FieldNameFor(x => x.DateOfBirthMonth),
-                                                          Html.FieldNameFor(x => x.DateOfBirthYear),
-                                                          DateTime.Now.Year - 110,
-                                                          DateTime.Now.Year,
-                                                          Model.DateOfBirthDay,
-                                                          Model.DateOfBirthMonth,
-                                                          Model.DateOfBirthYear, true, new { @class="form-control", @style="display:inline;" })
-                                @Html.ValidationMessageFor(model => model.DateOfBirthDay)
-                                @Html.ValidationMessageFor(model => model.DateOfBirthMonth)
-                                @Html.ValidationMessageFor(model => model.DateOfBirthYear)
+								@Html.DatePickerDropDowns(Html.FieldNameFor(x => x.DateOfBirthDay),
+											Html.FieldNameFor(x => x.DateOfBirthMonth),
+											Html.FieldNameFor(x => x.DateOfBirthYear),
+											DateTime.Now.Year - 110,
+											DateTime.Now.Year,
+											Model.DateOfBirthDay,
+											Model.DateOfBirthMonth,
+											Model.DateOfBirthYear)
+								@if (Model.DateOfBirthRequired)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.DateOfBirthDay)
+								@Html.ValidationMessageFor(model => model.DateOfBirthMonth)
+								@Html.ValidationMessageFor(model => model.DateOfBirthYear)
                             </div>
                         </div>
                     }
