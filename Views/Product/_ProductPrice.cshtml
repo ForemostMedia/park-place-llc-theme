@@ -14,6 +14,9 @@
 
     string pattern = "(?<val>(\\d+[\\s\\,\\.]?)+)";
     string replacement = String.Format("<span class=\"price-val-for-dyn-upd-{0}\">${{val}}</span> ", Model.ProductId);  
+    var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+    var thisProduct = _productService.GetProductById(Model.ProductId);
+    var isRental = thisProduct.IsRental;
 }
 @if (dynamicPriceUpdateSupported)
 {
@@ -49,11 +52,25 @@
                 <span @if (String.IsNullOrWhiteSpace(Model.PriceWithDiscount)) { <text> itemprop="price" </text>   }>
                     @if (dynamicPriceUpdateSupported && !Model.HidePrices && String.IsNullOrWhiteSpace(Model.PriceWithDiscount))
                     {
-                        <p class="special-price"><span class="price">@Html.Raw(Regex.Replace(Model.Price, pattern, replacement))</span> </p>
+                        <p class="special-price"><span class="price">@Html.Raw(Regex.Replace(Model.Price, pattern, replacement))</span> 
+                        @{
+                            if(isRental)
+                            {
+                                <span class="per-month">/month</span>
+                            }
+                        }
+                        </p>
                     }
                     else
                     {
-                        <p class="special-price"><span class="price">@Html.Raw(Model.Price)</span> </p>
+                        <p class="special-price"><span class="price">@Html.Raw(Model.Price)</span> 
+                        @{
+                            if(isRental)
+                            {
+                                <span class="per-month">/month</span>
+                            }
+                        }
+                        </p>
                     }
                 </span>
             </div>
@@ -64,7 +81,14 @@
                 @*old price*@
                 <div class="old-product-price">
                     <label>@T("Products.Price.OldPrice"):</label>
-                    <span><p class="old-price"><span class="price">@Model.OldPrice</span> </p> </span>
+                    <span><p class="old-price"><span class="price">@Model.OldPrice</span> 
+                    @{
+                        if(isRental)
+                        {
+                            <span class="per-month">/month</span>
+                        }
+                    }
+                    </p> </span>
                 </div>
             } 
 

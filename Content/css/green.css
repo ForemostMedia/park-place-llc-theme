@@ -722,7 +722,10 @@ ul.currencies_list li a:hover {
 	padding: 10px;
 	color: #333333;
 }
-.top-cart-content {
+
+
+
+.mini-cart > div > .top-cart-content {
 	display: none;
 	position: absolute;
 	border: 1px solid #DDDEE1;
@@ -12992,4 +12995,17 @@ button.reduced.items-count {
 	padding-left: 1em;
     text-indent: -1em;
 	font-size: .9em;
+}
+
+.per-month {
+	font-weight: bold;
+}
+
+
+.remove-item {
+	display: none !important;
+}
+
+.basket.dropdown-toggle + div {
+   display: none !important;
 }

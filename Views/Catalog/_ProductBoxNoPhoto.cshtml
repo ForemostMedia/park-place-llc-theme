@@ -100,20 +100,38 @@
                         </div>
                     }
                     <div class="item-price col-xs-6 col-sm-6">
-                        <div class="price-box">
-                            @if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice) || Model.ProductPrice.DisplayTaxShippingInfo)
-                            {
-                                if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
-                                {
-                                    <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span> </span>
-                                }
-                                <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
-                            }
-                            else
-                            {
-                                <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
-                            }
-                        </div>
+                         
+                      @{  
+                            var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+                            var thisProduct = _productService.GetProductById(Model.Id);
+                            var isRental = thisProduct.IsRental;
+
+                          if (isRental && thisProduct.StockQuantity > 0)
+                                            {
+                                                <div class="price-box">
+                                                    @if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice) || Model.ProductPrice.DisplayTaxShippingInfo)
+                                                    {
+                                                        if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+                                                        {
+                                                            <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span> </span>
+                                                        }
+                                                        <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span> </span>
+                                                    }
+                                                </div>
+                                            } 
+                                            else 
+                                            {
+                                                    <span class="regular-price"><span class="price">Item unavailable</span> </span>
+                                                
+                                            } 
+
+                      }
+
+                        
                     </div>
                     <a  class="btn-reserve" href="@Url.RouteUrl("Product", new
                                                               {

@@ -126,26 +126,51 @@
                                                                     </div>
                                                                 </div>
                                                             }
+                                                            @{
+                                                                var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+                                                                var thisProduct = _productService.GetProductById(Model.Id);
+                                                                var isRental = thisProduct.IsRental;
+                                                            }
                                                             <div class="item-price">
                                                                 <div class="price-box">
                                                                     @if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice) || Model.ProductPrice.DisplayTaxShippingInfo)
                                                                     {
                                                                         if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
                                                                         {
-                                                                    <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span>/month</span>
+                                                                            <span class="old-price"><span class="price">@Model.ProductPrice.OldPrice</span>
+                                                                            @{
+                                                                                if(isRental)
+                                                                                {
+                                                                                    <span>/month</span>
+                                                                                }
+                                                                            }
+                                                                            </span>
                                                                         }
-                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span>/month</span>
+                                                                        <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span>
+                                                                        @{
+                                                                            if(isRental)
+                                                                            {
+                                                                                <span>/month</span>
+                                                                            }
+                                                                        }
+                                                                        </span>
                                                                     }
                                                                     else
                                                                     {
-                                                                    <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span>/month</span>
+                                                                        <span class="regular-price"><span class="price">@Model.ProductPrice.Price</span>
+                                                                        @{
+                                                                            if(isRental)
+                                                                            {
+                                                                                <span>/month</span>
+                                                                            }
+                                                                        }
+                                                                        </span>
                                                                     }
                                                                 </div>
                                                             </div>
                                                             @{
-                                                                var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
-                                                                var thisProduct = _productService.GetProductById(Model.Id);
-                                                                var isRental = thisProduct.IsRental;
+                                                               
+                                                                
                                                                 var prodName = thisProduct.Id;
                                                                 var productSpecification =  thisProduct.ProductSpecificationAttributes;
                                                                 var location = "";

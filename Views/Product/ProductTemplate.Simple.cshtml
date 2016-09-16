@@ -111,7 +111,7 @@
                                 @{
                                 var dataDictPrice = new ViewDataDictionary();
                                 dataDictPrice.TemplateInfo.HtmlFieldPrefix = string.Format("price_{0}", Model.Id);
-                                    @Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice)
+                                    @Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice) 
                                     @Html.Partial("_ProductTierPrices", Model.TierPrices)
 
                                         var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
