@@ -25,6 +25,9 @@
                                         <li><a title="@T("Sitemap")" href="@Url.RouteUrl("Sitemap")">@T("Sitemap")</a></li>
                                     }
                                     <li>
+                                        <a title="@T("CommercialProperties")" href="@Url.RouteUrl("Topic", new {SeName = Html.GetTopicSeName("Commercial Properties") })">@T("Commercial Properties")</a>
+                                    </li>
+                                    <li>
                                         <a title="@T("PrivacyNotice")" href="@Url.RouteUrl("Topic", new {SeName = Html.GetTopicSeName("privacyinfo") })">@T("PrivacyNotice")</a>
                                     </li>
                                     <li>
