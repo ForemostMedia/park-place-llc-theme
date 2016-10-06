@@ -1528,7 +1528,7 @@ ul.level1 {
 	background: #fff;
 	padding: 6px 0;
 	border-top: none;
-	width: 165px;
+	/*width: 165px;*/
 	text-align: left;
 	z-index: 1000;
 	border: 1px #c5cacb solid;
@@ -8805,6 +8805,7 @@ footer {
 	background: #141414;
 	padding-top: 30px;
 	z-index: 2000;
+	margin-top: 20px;
 }
 footer ul {
 	margin: 0px;
@@ -13008,4 +13009,17 @@ button.reduced.items-count {
 
 .basket.dropdown-toggle + div {
    display: none !important;
+}
+
+/*fix for payment product varying from normal products*/
+#nomargin {
+	margin-top: 0;
+}
+
+#main-contain-fix {
+	margin-top: 0;
+}
+
+#nav li.drop-menu ul {
+	min-width: 180px !important;
 }

@@ -1,4 +1,4 @@
-﻿@model RegisterModel
+@model RegisterModel
 @using Nop.Web.Extensions
 @using Nop.Web.Models.Customer;
 @{
@@ -103,10 +103,15 @@
                     </div>
 
                 </div>
+                <div class="form-group row">
+                    <div class="col-md-2">
                     @if (Model.DateOfBirthEnabled)
                     {
                         <div class="inputs date-of-birth">
                             <label>@T("Account.Fields.DateOfBirth"):</label>
+                            </div>
+                        </div>
+                            <div class="col-md-6">
                             @Html.DatePickerDropDowns(Html.FieldNameFor(x => x.DateOfBirthDay),
                                 Html.FieldNameFor(x => x.DateOfBirthMonth),
                                 Html.FieldNameFor(x => x.DateOfBirthYear),
@@ -122,8 +127,10 @@
                             @Html.ValidationMessageFor(model => model.DateOfBirthDay)
                             @Html.ValidationMessageFor(model => model.DateOfBirthMonth)
                             @Html.ValidationMessageFor(model => model.DateOfBirthYear)
-                        </div>
+                            </div>
+                        
                     }
+                </div>
                 <div class="form-group row">
                     @Html.LabelFor(model => model.Email, new { @class = "col-md-2 control-label" }, ":")
                     <div class="col-md-6">

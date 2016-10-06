@@ -1,0 +1,222 @@
+@model ProductDetailsModel
+@using Nop.Core;
+@using Nop.Core.Domain.Seo;
+@using Nop.Core.Infrastructure;
+@using Nop.Services.Localization;
+@using Nop.Web.Models.Catalog;
+@{
+    // Layout = "~/Themes/Series03/Views/Shared/_ColumnsOne.cshtml";
+    Layout = "~/Themes/Series03/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title, meta
+    Html.AddTitleParts(!String.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
+    Html.AddMetaDescriptionParts(Model.MetaDescription);
+    Html.AddMetaKeywordParts(Model.MetaKeywords);
+
+    var seoSettings = EngineContext.Current.Resolve<SeoSettings>();
+
+    //canonical URL
+    if (seoSettings.CanonicalUrlsEnabled)
+    {
+        var productUrl = Url.RouteUrl("Product", new { SeName = Model.SeName }, this.Request.Url.Scheme);
+        Html.AddCanonicalUrlParts(productUrl);
+    }
+
+    //open graph META tags
+    if (seoSettings.OpenGraphMetaTags)
+    {
+        var storeName = EngineContext.Current.Resolve<IStoreContext>().CurrentStore.GetLocalized(x => x.Name);
+        Html.AddHeadCustomParts("<meta property=\"og:type\" content=\"product\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:description\" content=\"" + Html.Encode(Model.MetaDescription) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:url\" content=\"" + Request.Url.AbsoluteUri + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:site_name\" content=\"" + Html.Encode(storeName) + "\" />");
+    }
+
+    //Twitter META tags
+    if (seoSettings.TwitterMetaTags)
+    {
+        var storeName = EngineContext.Current.Resolve<IStoreContext>().CurrentStore.GetLocalized(x => x.Name);
+        Html.AddHeadCustomParts("<meta property=\"twitter:card\" content=\"summary\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:site\" content=\"" + Html.Encode(storeName) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:description\" content=\"" + Html.Encode(Model.MetaDescription) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:url\" content=\"" + Request.Url.AbsoluteUri + "\" />");
+    }
+}
+<!--product breadcrumb-->
+@Html.Partial("_ProductBreadcrumb", Model.Breadcrumb)
+
+<div class="main-container col1-layout" id="main-contain-fix">
+
+        <div class="col-main">
+            <div class="row">
+                <div class="product-view" id="nomargin">
+                    
+
+@* ############################################# bottom ############################################ *@
+                        <div class="product-collateral col-sm-12 col-xs-12 bounceInUp animated">
+                        <div class="add_info">
+                            <ul id="product-detail-tab" class="nav nav-tabs product-tabs">
+                                @if (!String.IsNullOrEmpty(Model.FullDescription))
+                                {
+                                    <li class="active"><a href="#description" data-toggle="tab">Description</a></li>
+                                }
+                           <!--     @if (!String.IsNullOrEmpty(@Html.Partial("_ProductSpecifications", Model.ProductSpecifications).ToString()))
+                                {
+                                    <li><a href="#specification" data-toggle="tab">Specifications</a></li>
+                                } -->
+                                @if (!String.IsNullOrEmpty(@Html.Partial("_ProductTags", Model.ProductTags).ToString()))
+                                {
+                                    <li><a href="#tags" data-toggle="tab">Products Tags</a></li>
+                                }
+                            </ul>
+
+
+                            <div id="productTabContent" class="tab-content">
+                                @if (!String.IsNullOrEmpty(Model.FullDescription))
+                                {
+                                    <div class="full-description tab-pane fade active in" id="description" itemprop="description">
+                                        <div class="custom-page-box-border-less-div">
+                                            @Html.Raw(Model.FullDescription)
+                                        </div>
+                                    </div>
+
+                                }
+                           <!--     @if (!String.IsNullOrEmpty(@Html.Partial("_ProductSpecifications", Model.ProductSpecifications).ToString()))
+                                {
+                                    <div class="full-description fade tab-pane" id="specification">
+                                        <div class="custom-page-box-border-less-div">
+                                            @Html.Partial("_ProductSpecifications", Model.ProductSpecifications)
+                                        </div>
+                                    </div>
+                                } -->
+                                @if (!String.IsNullOrEmpty(@Html.Partial("_ProductTags", Model.ProductTags).ToString()))
+                                {
+                                    <div class="full-description fade tab-pane" id="tags">
+                                        <div class="custom-page-box-border-less-div">
+                                            @Html.Partial("_ProductTags", Model.ProductTags)
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+
+                        </div>
+                    </div>
+@* ############################################# end bottom ############################################ *@
+
+
+                    <div class="product-essential">
+                        @using (Html.BeginRouteForm("Product", new { SeName = Model.SeName }, FormMethod.Post, new { id = "product-details-form" }))
+                        {
+                         
+                            <div class="product-shop col-sm-6 col-xs-12 bounceInUp animated">
+                                @if (!String.IsNullOrEmpty(Model.ShortDescription))
+                                {
+                                    <div class="product-name">
+                                        <h1>@Model.Name</h1>
+                                    </div>
+                                    <div class="short-description">
+                                        @Html.Raw(Model.ShortDescription)
+                                    </div>
+                                    <br />
+                                }
+                                else
+                                {
+                                    <div class="product-name" style="border-bottom:none;">
+                                        <h1>@Model.Name</h1>
+                                    </div>
+                                }
+                                <!--product reviews-->
+                                @Html.Partial("_ProductReviewOverview", Model.ProductReviewOverview)
+                                <!--manufacturers-->
+                                @Html.Partial("_ProductManufacturers", Model.ProductManufacturers)
+                                <!--availability-->
+                                @Html.Partial("_Availability", Model)
+                                <!--SKU, MAN, GTIN, vendor-->
+                                @Html.Partial("_SKU_Man_GTIN_Ven", Model)
+                                <!--delivery-->
+                                @Html.Partial("_DeliveryInfo", Model)
+                                <!--sample download-->
+                                @Html.Partial("_DownloadSample", Model)
+                                <!--attributes-->
+                                @{
+                                var dataDictAttributes = new ViewDataDictionary();
+                                dataDictAttributes.TemplateInfo.HtmlFieldPrefix = string.Format("attributes_{0}", Model.Id);
+                                    @Html.Partial("_ProductAttributes", Model.ProductAttributes, dataDictAttributes)
+                                }
+                                <!--gift card-->
+                                @{
+                                var dataDictGiftCard = new ViewDataDictionary();
+                                dataDictGiftCard.TemplateInfo.HtmlFieldPrefix = string.Format("giftcard_{0}", Model.Id);
+                                    @Html.Partial("_GiftCardInfo", Model.GiftCard, dataDictGiftCard)
+                                }
+                                <!--rental info-->
+                                @{
+                                var dataDictRental = new ViewDataDictionary();
+                                dataDictRental.TemplateInfo.HtmlFieldPrefix = string.Format("rental_{0}", Model.Id);
+                                    @Html.Partial("_RentalInfo", Model, dataDictRental)
+                                }
+                                <!--price & add to cart-->
+                                @{
+                                var dataDictPrice = new ViewDataDictionary();
+                                dataDictPrice.TemplateInfo.HtmlFieldPrefix = string.Format("price_{0}", Model.Id);
+                                    @Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice) 
+                                    @Html.Partial("_ProductTierPrices", Model.TierPrices)
+
+                                        var _productService = Nop.Core.Infrastructure.EngineContext.Current.Resolve<Nop.Services.Catalog.IProductService>();
+                                        var thisProduct = _productService.GetProductById(Model.Id);
+                                        var isRental = thisProduct.IsRental;
+                                        var prodName = thisProduct.Id;
+                                        var productSpecification =  thisProduct.ProductSpecificationAttributes;
+                                        var location = "";
+                                        foreach (var spec in productSpecification) {
+                                            if (spec.SpecificationAttributeOption.SpecificationAttributeId == 5 )
+                                            {
+                                                location = spec.SpecificationAttributeOption.Name;
+                                            }
+                                        }
+
+                                         if (isRental && thisProduct.StockQuantity > 0)
+                                            {
+                                                <a href="/contactus?name=@prodName&location=@location" class="btn-reserve">Reserve</a>
+                                            } 
+                                            else if  (!isRental && thisProduct.StockQuantity > 0)
+                                            {
+                                                    var dataDictAddToCart = new ViewDataDictionary { { "CompareProductsEnabled", Model.CompareProductsEnabled }, { "EmailAFriendEnabled", Model.EmailAFriendEnabled } };
+                                                dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
+                                                   @Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart)
+                                                
+                                            } 
+                                            else
+                                            {
+                                                <a class="btn-reserve">Not Available</a>
+                                            }
+                                
+                                }
+                                                
+
+                            </div><!-- product-shop -->
+                        }
+                    </div> <!-- product-essential -->
+
+
+
+
+
+                    @Html.Action("ProductsAlsoPurchased", "Product", new { productId = Model.Id })
+                    @Html.Action("RelatedProducts", "Product", new { productId = Model.Id })
+                
+                    
+                    
+                </div><!-- product-view -->
+            </div><!-- row -->
+        </div><!-- col-main -->
+
+</div><!-- main-container -->
+
+
+

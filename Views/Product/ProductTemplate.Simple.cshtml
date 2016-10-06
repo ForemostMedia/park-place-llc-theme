@@ -1,4 +1,4 @@
-﻿@model ProductDetailsModel
+@model ProductDetailsModel
 @using Nop.Core;
 @using Nop.Core.Domain.Seo;
 @using Nop.Core.Infrastructure;
@@ -120,6 +120,9 @@
                                         var prodName = thisProduct.Id;
                                         var productSpecification =  thisProduct.ProductSpecificationAttributes;
                                         var location = "";
+                                        var waiting = "Add me to your waiting list";
+
+
                                         foreach (var spec in productSpecification) {
                                             if (spec.SpecificationAttributeOption.SpecificationAttributeId == 5 )
                                             {
@@ -140,7 +143,9 @@
                                             } 
                                             else
                                             {
-                                                <a class="btn-reserve">Not Available</a>
+                                                <h5>Item Currently Unavailable</h5>
+                                              <!--  <a class="btn-reserve">Not Available</a> -->
+                                                <a style="padding-left:15px; padding-right:15px;" href="/contactus?name=@prodName&location=@location&waiting=@waiting" class="btn-reserve">Add to Waiting List</a>
                                             }
                                                 <div class="custom-page-box-border-less-div">
                                                         @Html.Partial("_ProductSpecifications", Model.ProductSpecifications)
@@ -209,10 +214,4 @@
         </div>
     </div>
 </div>
-<script>
-
-
-
-</script>
-
 
