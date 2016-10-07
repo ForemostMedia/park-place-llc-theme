@@ -7652,7 +7652,7 @@ a.button.view-all {
 	padding: 8px;
 }
 .data-table tbody th, .data-table tbody td {
-	border-right: 0px solid #eaeaea;
+	border-right: 1px solid #eaeaea;
 	border-bottom: 1px solid #ccc;
 	padding: 10px;
 }
@@ -13022,4 +13022,10 @@ button.reduced.items-count {
 
 #nav li.drop-menu ul {
 	min-width: 180px !important;
+}
+
+@media (min-width: 992px) {
+	.col-md-9 {
+		width: 74%;
+	}
 }
