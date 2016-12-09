@@ -8,14 +8,11 @@
     {
         var item = Model[i];
         
-        <div class="row" style="padding: 5px; line-height: 18px;">
-            <div class="" style="float: left">
-                @item.SpecificationAttributeName :
+        <div style="padding: 5px; line-height: 18px;">
+            <div style="float: left">
+                @item.SpecificationAttributeName : &nbsp; @Html.Raw(item.ValueRaw)
             </div> 
-            <div class="" style="float: left; margin-left: 5px;">
-                @Html.Raw(item.ValueRaw)
-            </div>
-    </div>
+        </div>
     
     } 
     
