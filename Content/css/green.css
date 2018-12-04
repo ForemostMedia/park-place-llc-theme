@@ -984,7 +984,7 @@ nav {
 }
 #nav > li > a > span {
 	display: inline-block;
-	padding: 0 20px;
+	padding: 0 13px;
 }
 	/* Drop-down boxes:
 wide:    2nd-level category drop-down box + custom block drop-down box
@@ -13028,4 +13028,19 @@ button.reduced.items-count {
 	.col-md-9 {
 		width: 74%;
 	}
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.commercial-properties {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.commercial-properties > div {
+    margin-bottom: 30px;
 }

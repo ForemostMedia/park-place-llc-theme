@@ -92,8 +92,16 @@
                             {
                                 foreach (var category in Model.Categories)
                                 {
-                                    @RenderCategoryLine(category, 0, false)
+                                    if (category.SeName == "outdoor-storage") {
+                                        @RenderCategoryLine(category, 0, false)
+                                        <li class="level0 nav-8 level-top"><a class="" href="/commercial-properties"><span>@T("Menu.CommercialProperties")</span></a></li>
+                                    } else {
+                                        @RenderCategoryLine(category, 0, false)
+                                    }
+                                    
                                 }
+                                
+                                
                                  <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
                                  <li class="level0 nav-8 level-top"><a class="level-top" href="/online-payment"><span>@T("Pay Online")</span></a></li>
                                 <li class="level0 parent drop-menu">
