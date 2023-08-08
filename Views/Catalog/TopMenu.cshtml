@@ -101,9 +101,9 @@
                                     
                                 }
                                 
-                                
-                                 <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
-                                 <li class="level0 nav-8 level-top"><a class="level-top" href="/online-payment"><span>@T("Pay Online")</span></a></li>
+                                <li class="level10 nav-8 level-top"><a class="" href="/condos"><span>Condos</span></a></li>
+                                <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
+                                <li class="level0 nav-8 level-top"><a class="level-top" href="/online-payment"><span>@T("Pay Online")</span></a></li>
                                 <li class="level0 parent drop-menu">
                                     <a href="#" style="pointer-events: none;"><span>Forms</span></a>
                                     <ul class="level1">
@@ -115,12 +115,12 @@
 
                                 if (Model.BlogEnabled)
                                 {
-                                                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Blog")"><span>@T("Blog")</span></a></li>
-                                                                }
-                                                                if (Model.ForumEnabled)
-                                                                {
-                                                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
-                                                                }
+                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Blog")"><span>@T("Blog")</span></a></li>
+                                }
+                                if (Model.ForumEnabled)
+                                {
+                                    <li class="level0 nav-8 level-top"><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
+                                }
 
 
                             }
@@ -148,7 +148,7 @@
                             }
                              
                             <li class="level0 nav-8 level-top">
-                                <a href="/contactus" class=""><span>Contact us</span></a><ul class="level1"></ul>
+                                <a href="/contactus" class=""><span>Contact</span></a><ul class="level1"></ul>
                             </li>
 
                             @Html.Widget("header_menu_after")
@@ -162,7 +162,7 @@
         </nav>
     }
     else
-    {
+    { 
         <div id="mobile-menu">
             @*<div class="mm-search">
                 <form name="search">
@@ -205,6 +205,9 @@
                         <li><a class="level-top" href="@Url.RouteUrl("Boards")"><span>@T("Forum.Forums")</span></a></li>
                     }
                 }
+                <li class="level0 nav-8 level-top"><a class="" href="/commercial-properties"><span>COMMERCIAL PROPERTIES</span></a></li>
+                <li class="level0 nav-8 level-top"><a class="" href="/condos"><span>CONDOS</span></a></li>
+
                 <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
                 <li class="level0 nav-8 level-top"><a class="level-top" href="/online-payment"><span>@T("pay.online")</span></a></li>
                 <li class="level0 nav-8 level-top">
