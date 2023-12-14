@@ -29,24 +29,16 @@
         currentProductId = Convert.ToInt32(Url.RequestContext.RouteData.Values["productId"].ToString());
     }
 }
- 
-<div class="container" style="width:100%;">
-    <div class="row">
-        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 " style="padding:0px;">
-            @Html.Widget("home_page_top")
-        </div>
 
-    </div>
+<section class="hero-banner">
+    <video autoplay loop muted id="HomeBannerVideo" poster="/Themes/Series03/Images/Milton_Condo_Development_Project_Walkthrough.jpg">
+        <source src="/Themes/Series03/Images/Milton_Condo_Development_Project_Walkthrough.mp4" type="video/mp4">
+    </video>
+</section>
+<div class="container-fluid">
+    @Html.Widget("home_page_top")
+    <div class="space15px bordertop3"></div>
+    @Html.Widget("main_column_before")
+    @RenderBody()
+    @Html.Widget("main_column_after")
 </div>
-<div class="space15px bordertop3"></div>
-<div class="container">
-    <div class="row"> 
-        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-            @Html.Widget("main_column_before")
-            @RenderBody()
-            @Html.Widget("main_column_after")
-        </div>
-                
-    </div>
-</div>
-
