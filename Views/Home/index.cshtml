@@ -9,8 +9,26 @@ video#HomeBannerVideo {
 .homepage-houses-wrapper {
     padding: 50px 50px 100px;
 }
+.homepage-houses-wrapper .text-wrapper {
+    border: 2px solid black;
+    text-align: center;
+    text-transform: uppercase;
+}
+.homepage-houses-wrapper .text-wrapper h2 {
+    font: 400 clamp(38px,3vw,45px)/calc(1em + 6px) 'Roboto', sans-serif;
+    font-weight: 900;
+}
+.homepage-houses-wrapper .text-wrapper p {
+    font: 400 clamp(16px,2vw,18px)/calc(1em + 6px) 'Roboto', sans-serif;
+    font-weight: 900;
+}
 .container-fluid {
     padding: 0;
+}
+@@media (max-width: 1200px) {
+    .homepage-houses-wrapper img:first-of-type {
+        padding-bottom: 75px;
+    }
 }
 </style>
 
