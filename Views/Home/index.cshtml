@@ -1,13 +1,23 @@
 <style> 
 video#HomeBannerVideo {
-	width: 100%;
 	height: 656px;
-	object-fit: cover;
-	max-width: 100%;
 	max-height: 100%;
+	max-width: 100%;
+	object-fit: cover;
+	width: 100%;
 }
 .homepage-houses-wrapper {
     padding: 50px 50px 100px;
+    text-align-last: center;
+}
+.homepage-houses-wrapper img {
+    width: 100%;
+    height: 400px;
+    max-height: 100%;
+    object-fit: contain;
+}
+.homepage-houses-wrapper a.btn.btn-primary {
+    padding: 15px 75px;
 }
 .homepage-houses-wrapper .text-wrapper {
     border: 2px solid black;
@@ -26,8 +36,8 @@ video#HomeBannerVideo {
     padding: 0;
 }
 @@media (max-width: 1200px) {
-    .homepage-houses-wrapper img:first-of-type {
-        padding-bottom: 75px;
+    .homepage-houses-wrapper .btn:first-of-type {
+        margin-bottom: 75px;
     }
 }
 </style>
