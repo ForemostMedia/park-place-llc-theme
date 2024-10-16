@@ -88,6 +88,7 @@
                         <ul id="nav" class="hidden-xs">
                             @Html.Widget("header_menu_before")
 
+                            <li class="level10 nav-8 level-top"><a class="" href="/condos"><span>Condos</span></a></li>
                             @if (Model.Categories.Count > 0)
                             {
                                 foreach (var category in Model.Categories)
@@ -101,7 +102,6 @@
                                     
                                 }
                                 
-                                <li class="level10 nav-8 level-top"><a class="" href="/condos"><span>Condos</span></a></li>
                                 <li class="level0 nav-8 level-top"><a class="" href="/locations"><span>@T("Locations")</span></a></li>
                                 <li class="level0 nav-8 level-top"><a class="level-top" href="/online-payment"><span>@T("Pay Online")</span></a></li>
                                 <li class="level0 parent drop-menu">
