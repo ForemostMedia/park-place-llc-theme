@@ -13044,3 +13044,15 @@ img {
 .commercial-properties > div {
     margin-bottom: 30px;
 }
+
+
+
+.logo {
+    vertical-align: middle;
+    cursor: pointer;
+    margin-top: 8px;
+    text-align: left;
+    display: inline-block;
+    padding-bottom: 10px;
+    max-width: 70px;
+  }

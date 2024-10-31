@@ -1,0 +1,89 @@
+@media (max-width: 1200px) {
+    .homepage-houses-wrapper .btn:first-of-type {
+        margin-bottom: 75px;
+    }
+}
+
+.hero-banner img {
+    aspect-ratio: 3/1;
+    object-fit: cover;
+    width: 100%;
+    min-height: 300px;
+}
+
+.home-slider {
+    width: 80%;
+    max-width: 1100px;
+    position: absolute;
+    top: clamp(100px, 22vw, 404px);
+    z-index: 9999;
+    overflow: clip;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 1000px) {
+    .home-slider {
+        position: relative;
+        top: unset;
+        padding-bottom: 20px;
+    }
+}
+
+@media (max-width: 624px) {
+    .home-slider {
+        padding-bottom: 60px;
+    }
+}
+
+.hero-banner {
+    margin-bottom: 200px;
+}
+
+@media (max-width: 1000px) {
+    .hero-banner {
+        margin-bottom: 20px;
+    }
+}
+
+.home-slider .slick-list {
+    border: 6px solid white;
+    box-shadow: 0px 4px 5px 0px rgba(50, 50, 50, 0.2);
+}
+
+.slick-arrow.icon-angle-left,
+.slick-arrow.icon-angle-right {
+    visibility: hidden !important;
+    display: none !important;
+}
+
+.slick-dots {
+    bottom: -35px !important;
+}
+
+.slick-dots li button {
+    background-color: rgb(221, 221, 221) !important;
+    border-radius: 50% !important;
+    width: 12px !important;
+    height: 12px !important;
+    
+}
+
+.slick-dots li.slick-active button {
+    background-color: rgb(147, 26, 36) !important;
+}
+.slick-dots li  button::before {
+    content: none !important;
+}
+
+@media (max-width: 1000px) {
+    .slick-dots {
+        bottom: -30px !important;
+    }
+}
+
+@media (max-width: 624px) {
+    .slick-dots {
+        bottom: -70px !important;
+    }
+}

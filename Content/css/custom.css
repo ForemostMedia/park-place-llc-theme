@@ -704,7 +704,9 @@ ul.minicart-dropdown-menu {
     padding: 6px;
     width: 100%;
 }
-.blog-post-area  .single-blog-post  .btn-primary.search-button {
+.blog-post-area 
+ .single-blog-post 
+ .btn-primary.search-button {
     margin-top: 0px;
 }
 
