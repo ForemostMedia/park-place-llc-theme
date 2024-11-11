@@ -1,3 +1,9 @@
+@using Nop.Core.Domain.Customers
+
+@{
+    var isAdmin = WorkContext.CurrentCustomer.IsAdmin();
+}
+
 <style> 
 video#HomeBannerVideo {
 	height: 656px;
@@ -50,18 +56,25 @@ video#HomeBannerVideo {
     @{
         Html.AppendCssFileParts("~/Themes/Series03/Content/css/slick.css");
         Html.AppendCssFileParts("~/Themes/Series03/Content/css/slick-theme.css");
-        Html.AppendCssFileParts("~/Themes/Series03/Content/css/fm-custom.css");
+        Html.AppendCssFileParts("~/Themes/Series03/Content/css/fm-home.css");
     }
+
     <div class="home-slider">
         @Html.Raw(homeSlider.Body)
     </div>
+    
     <script asp-location="Footer">
         $(document).ready(function(){
             $(".home-slider p").slick({
                 infiniteScrolling: true,
                 nextArrow: '<i class="icon-angle-left"></i>',
                 prevArrow: '<i class="icon-angle-right"></i>',
-                dots: true
+                dots: true,
+                slidesToShow: 1,
+                centerMode: true,
+                variableWidth: true,
+                autoplay: true,
+                autoplaySpeed: 3000
             })
         })
     </script>

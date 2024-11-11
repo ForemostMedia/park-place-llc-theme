@@ -6,16 +6,44 @@
 
 .hero-banner img {
     aspect-ratio: 3/1;
+    filter: brightness(.6);
+    min-height: 300px;
     object-fit: cover;
     width: 100%;
-    min-height: 300px;
 }
+
+.hero-banner {
+    margin-bottom: 250px;
+}
+
+@media (max-width: 1750px) {
+    .hero-banner {
+        margin-bottom: 350px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .hero-banner {
+        margin-bottom: 350px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .hero-banner {
+        margin-bottom: 20px;
+    }
+}
+
+
+
+
 
 .home-slider {
     width: 80%;
-    max-width: 1100px;
+    max-width: 600px;
+    Xmax-height: 600px;
     position: absolute;
-    top: clamp(100px, 22vw, 404px);
+    top: clamp(100px, 22vw, 340px);
     z-index: 9999;
     overflow: clip;
     left: 50%;
@@ -36,20 +64,63 @@
     }
 }
 
-.hero-banner {
-    margin-bottom: 200px;
+.home-slider::before {
+    content: "Ridge View Condos";
+    color: white;
+    top: 0;
+    left: 0;
+    font: 600 clamp(38px,3vw,45px)/calc(1em + 6px) 'Roboto', sans-serif;
+    text-align: center;
+    display: block;
+    margin-bottom: 30px;
+    text-shadow: 0px 0px 6px black;
 }
 
 @media (max-width: 1000px) {
-    .hero-banner {
-        margin-bottom: 20px;
+    .home-slider::before {
+        color: black;
+        text-shadow: none;;
     }
 }
 
 .home-slider .slick-list {
     border: 6px solid white;
     box-shadow: 0px 4px 5px 0px rgba(50, 50, 50, 0.2);
-}
+    background-color: black;
+    
+}    
+
+.home-slider img {
+    height: 400px;
+    width: 600px;
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: opacity .3s;
+}    
+
+@media (max-width: 700px) {
+    .home-slider img, .home-slider {
+        height: 330px;
+        width: 500px;
+    }    
+}    
+
+@media (max-width: 530px) {
+    .home-slider img, .home-slider {
+        height: 350px;
+        width: 350px;
+    }    
+}    
+
+.home-slider img:not(.slick-active) {
+    opacity: 0;
+}    
+
+
+
+
+
 
 .slick-arrow.icon-angle-left,
 .slick-arrow.icon-angle-right {
