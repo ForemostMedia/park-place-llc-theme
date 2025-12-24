@@ -180,11 +180,11 @@
                                                                         location = spec.SpecificationAttributeOption.Name;
                                                                     }
                                                                 }
-                                                                if (isRental && thisProduct.StockQuantity > 0)
+                                                                if (isRental && thisProduct.StockQuantity > 0 && !Model.ProductPrice.DisableBuyButton)
                                                                 {
                                                                     <a style="padding-left:34px; padding-right:34px;" href="/contactus?name=@prodName&location=@location" class="btn-reserve">Reserve</a>
                                                                 } 
-                                                                else if  (!isRental && thisProduct.StockQuantity > 0)
+                                                                else if  (!isRental && thisProduct.StockQuantity > 0 && !Model.ProductPrice.DisableBuyButton)
                                                                 {
                                                                     
                                                                         <button class="btn-reserve" title="@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))" type="button" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink    '); return false;"><span>@(Model.ProductPrice.AvailableForPreOrder ? T("ShoppingCart.PreOrder") : T("ShoppingCart.AddToCart"))</span></button>
